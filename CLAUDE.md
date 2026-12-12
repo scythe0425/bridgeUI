@@ -8,12 +8,12 @@
 
 - **프로젝트명**: bridgeUI (Senior UI-Guide Plugin)
 - **부제**: 디지털 기호(Icon) 장벽 해소를 위한 실시간 UI 번역 플러그인 구현 — 노년층 디지털 리터러시
-- **현재 상태**: Step 10 진행 중 — 3단계 캐시 파이프라인(pHash→CLIP→Gemini Vision) + 앱 카테고리 크로스앱 캐시 공유 + seed DB(5개 앱 142개) + YOLO 기반 UI 선택 오버레이 + 말풍선 UI 완성
+- **현재 상태**: Step 10 진행 중 — 3단계 캐시 파이프라인(pHash→CLIP→역할 판정→VLM) + 앱 카테고리 크로스앱 캐시 공유 + seed DB(5개 앱 142개) + YOLO 기반 UI 선택 오버레이 + 말풍선 UI 완성
 - **목적**: 지도 앱 등 복잡한 UI를 가진 앱에서 노년층 사용자가 특정 아이콘이나 버튼의 기능을 직관적으로 이해할 수 있도록 돕는 보조 도구.
 - **핵심 가치**:
   - **접근성**: 시각적 하이라이트 + 말풍선 설명 제공. (TTS 제거됨)
   - **효율성**: 동일 이미지는 pHash로 <1ms 응답 (Stage 1), 유사 이미지는 CLIP으로 ~80ms 응답 (Stage 2).
-  - **유연성**: 신규 UI는 Gemini 2.5 Flash Vision으로 실시간 분석 후 자동 캐싱 (Stage 3 Deep Track).
+  - **유연성**: 신규 UI는 VLM(Claude Sonnet 5.5, 실패 시 Gemini 2.5 Flash)으로 실시간 분석 후 자동 캐싱 (Stage 3 Deep Track).
   - **정확성**: 앱 패키지명 컨텍스트 + 전체 스크린샷 맥락으로 동일 아이콘의 앱별·화면별 의미 차이를 구분.
   - **재사용성**: 같은 카테고리 앱(예: 지도앱)끼리 캐시를 공유하되, 다른 앱 항목에는 더 엄격한 임계값 적용.
   - **명확성**: /detect로 YOLO가 인식한 UI만 파란 테두리로 표시 → 사용자가 직접 선택.
@@ -35,7 +35,7 @@ Claude는 코드 작성 전 현재 단계를 확인하고, 해당 단계 범위 
 | 6 | Vector DB (ChromaDB) 환경 구축 + CLIP 임베딩 저장 | | | ● | | ✅ 완료 |
 | 6-1 | ChromaDB 사전 구축 — 3개 앱 94개 UI 요소 seed (11-02 구글·카카오 48개 추가 → 142개) (다중 스크린샷) | | | ● | | ✅ 완료 |
 | 7 | 3단계 캐시 파이프라인 구현 (pHash → CLIP → Deep Track) | | | ● | | ✅ 완료 |
-| 8 | Deep Track (Gemini 2.5 Flash Vision) 추론 엔진 연동 | | | ● | | ✅ 완료 |
+| 8 | Deep Track (VLM — 12-12 Claude Sonnet 5.5 + Gemini 대체) 추론 엔진 연동 | | | ● | | ✅ 완료 |
 | 9 | 가이드 UI (말풍선) 시스템 통합 (TTS 제거) | | | | ● | ✅ 완료 |
 | 10 | 시스템 최적화 및 최종 성과 분석 | | | | ● | 🔄 진행 중 |
 
@@ -70,7 +70,7 @@ Claude는 코드 작성 전 현재 단계를 확인하고, 해당 단계 범위 
       └─ 캐시 미스 → Stage 2.5
   ⑫-1 Stage 2.5 — 역할 판정: 버튼 글자(OCR 핵심어) 또는 CLIP 이웃 역할 투표 → 역할 표준 설명 (~150ms, track: "role")
       └─ DB 저장 안 함 / 판정 보류 → Stage 3
-  ⑬  Stage 3 — Gemini 2.5 Flash Vision: 전체 스크린샷 + 요소 이미지 + "{app_name} 앱 화면" 프롬프트
+  ⑬  Stage 3 — VLM (Claude Sonnet 5.5 → 실패 시 Gemini 2.5 Flash): 전체 스크린샷 + 요소 이미지 + "{app_name} 앱 화면" 프롬프트
       ├─ JSON 구조화 출력으로 설명 + 역할(roles.py 30종 또는 other)을 함께 받음
       ├─ 성공 → ChromaDB 저장 (pHash·CLIP·description·role) + 인메모리 pHash 스토어 즉시 등록
       └─ 3회 재시도 후 실패 → "정보를 찾는 중입니다" 반환, DB 저장 안 함
@@ -159,7 +159,7 @@ OmniParser는 전체 스크린샷 컨텍스트 기반으로 학습됨. 전체 �
   ② 없으면 크롭 + margin(20px) 안 → 거리 최소 박스 선택 (near)
   ③ 없으면 → 사용자 크롭 좌표로 직접 자름 (fallback=True)
   ↓
-  선택된 박스로 element 이미지 추출 → pHash/CLIP/Gemini Vision 공급
+  선택된 박스로 element 이미지 추출 → pHash/CLIP/VLM 공급
 ```
 
 **탐지 임계값 이원화**
@@ -411,11 +411,23 @@ def search(embedding: list[float], app_packages: list[str] | None = None,
 
 ---
 
-### ✅ 8단계 — Deep Track (Gemini 2.5 Flash Vision) (완료)
+### ✅ 8단계 — Deep Track (VLM: Claude Sonnet 5.5 + Gemini 2.5 Flash) (완료)
 
 **시퀀스 ⑬~⑭ 담당**
 
-**구현 파일**: `backend/pipeline/deep_track.py` ✅ (`google-genai` SDK, 모델 `gemini-2.5-flash`)
+**구현 파일**: `backend/pipeline/deep_track.py` ✅ (`anthropic` + `google-genai` SDK)
+
+**모델 구성 (2026-12-12 변경, 근거는 `REPORT.md` §3.9)**
+| 순서 | 모델 | 설정 |
+|---|---|---|
+| 1 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | effort low, JSON 스키마 출력, 거절 시 서버 측 대체 모델(`server-side-fallback-2026-07-01`, SDK 0.100에 인자가 없어 `extra_body`로 전달), 프롬프트에 목록 한 줄 안내 문장 추가 |
+| 2 | Gemini 2.5 Flash (`gemini-2.5-flash`) | 추론 끔(`thinking_budget=0`), 기존 프롬프트 그대로 |
+| 3 | Claude Sonnet 5.5 | 1과 같음 |
+
+- 다른 공급사 모델로 넘어갈 때는 기다리지 않음. 같은 모델을 연달아 부를 때만 대기.
+- `ANTHROPIC_API_KEY`가 없으면 Gemini만 3번 시도 (실패 간 3s → 6s 대기, 기존 동작).
+- Stage 3 결과는 캐시에 저장되어 계속 재사용되므로 속도보다 정확도를 우선해 Claude를 기본으로 둠.
+- 모델을 바꾸려면 `tests/compare_vlm.py`로 같은 박스에서 다시 비교할 것.
 
 ```python
 def analyze(
@@ -424,21 +436,21 @@ def analyze(
     app_package: str = "",
     app_name: str = "",
     full_image_bytes: bytes | None = None,
-) -> str | None:
-    """Gemini Vision으로 UI 요소의 노년층 친화적 설명을 생성합니다.
+) -> DeepResult | None:
+    """VLM으로 UI 요소의 노년층 친화적 설명과 기능적 역할을 생성합니다.
 
     Returns:
-        목적 중심 설명 텍스트 (2문장 이내). 실패 시 None → 호출부에서 DB 저장을 건너뜀.
+        DeepResult(description, role, model). 실패 시 None → 호출부에서 DB 저장을 건너뜀.
     """
 ```
 
 **생성 설정**
-- `system_instruction`: "70대 어르신의 스마트폰 사용을 돕는 친절한 안내원… 항상 2문장 이내"
-- `temperature=0.2`, `max_output_tokens=1024` (내부 추론 토큰 약 170개가 한도에 포함되므로 여유를 둠)
-- `response_mime_type="application/json"` + 스키마 `{description, role}` — `analyze()`는 `DeepResult(description, role)` 반환, 목록 밖 역할은 `"other"`
+- 시스템 프롬프트: "70대 어르신의 스마트폰 사용을 돕는 친절한 안내원… 항상 2문장 이내"
+- 출력 한도 1024 토큰, Gemini는 `temperature=0.2` (Claude 5.5 세대는 기본값만 허용)
+- JSON 스키마 `{description, role}` — `analyze()`는 `DeepResult(description, role, model)` 반환, 목록 밖 역할은 `"other"`. `model`은 ChromaDB 메타데이터와 실측 로그에 남김
 - few-shot 예시 2개(홈 버튼, 검색창)로 출력 형식 고정
-- 응답 검증: 길이 < 20 또는 끝 글자가 `.`/`요`/`다`가 아니면 잘린 응답으로 보고 재시도
-- 최대 3회 시도, 실패 간 3s → 6s 대기. 모두 실패하면 `None`
+- 응답 검증: 길이 < 20 또는 끝 글자가 `.`/`요`/`다`가 아니면 잘린 응답으로 보고 다음 시도로 넘김
+- 이미지 형식은 실제 바이트로 판정해 Claude에 지정 (평가 스크린샷 중 확장자는 .png인데 실제는 JPEG인 파일이 있음)
 
 **VLM 프롬프트 (2종)**
 ```
@@ -446,7 +458,8 @@ def analyze(
 "이것은 {app_name} 앱 화면입니다.
  첫 번째 이미지는 전체 화면이고, 두 번째 이미지는 사용자가 선택한 UI 요소입니다.
  70대 사용자가 두 번째 이미지의 요소를 눌렀을 때 어떤 일이 일어나는지,
- 전체 화면 맥락을 참고하여 쉬운 말로 2문장 이내로 설명하세요."
+ 전체 화면 맥락을 참고하여 쉬운 말로 2문장 이내로 설명하세요.
+ (Claude만) 목록이나 카드 한 줄 안에 있는 글자·그림은, 그 줄 전체를 누르는 것과 같다고 보고 설명하세요."
 
 [구버전 폴백 — 크롭만 있음]  입력: [요소 이미지, 프롬프트]
 "이것은 {app_name} 앱의 {element_type}입니다.
@@ -473,7 +486,7 @@ def analyze(
 |--------|------|------|
 | `POST` | `/capture` | YOLO 탐지 → Stage 1 → 2 → 3 → 설명 반환 |
 | `POST` | `/detect` | 전체 스크린샷 YOLO 탐지만 (conf 0.3) → bbox 목록 |
-| `POST` | `/db/reanalyze` | 마지막 캡처를 Gemini로 강제 재분석 → 같은 이미지 문서는 덮어쓰고, 아니면 새 문서 추가 |
+| `POST` | `/db/reanalyze` | 마지막 캡처를 VLM으로 강제 재분석 → 같은 이미지 문서는 덮어쓰고, 아니면 새 문서 추가 |
 | `GET` | `/db/count` | ChromaDB 저장 항목 수 |
 | `GET` | `/` | 최신 캡처 뷰어 (2초 자동 갱신, track 배지 + 재분석 버튼) |
 
@@ -517,7 +530,7 @@ app_name    : 앱 표시 이름 (예: "네이버 지도")
 | Stage 1 해밍 거리 0 히트 | 같은 이미지이므로 매칭 문서 덮어쓰기 |
 | 해밍 > 0, Stage 2 히트, 오류 | 매칭 문서는 다른 이미지의 정답일 수 있으므로 유지, 현재 이미지로 새 문서 추가 (다음 탭에서 해밍 0으로 우선 선택) |
 
-**엔드포인트 실행 방식**: `/capture`·`/detect`·`/db/reanalyze`는 일반 `def`로 선언되어 스레드풀에서 실행됩니다. Gemini 재시도 대기 중에도 다른 요청이 막히지 않습니다. YOLO 추론은 `ui_detector._predict()`의 잠금으로 한 번에 하나만 실행됩니다.
+**엔드포인트 실행 방식**: `/capture`·`/detect`·`/db/reanalyze`는 일반 `def`로 선언되어 스레드풀에서 실행됩니다. VLM 재시도 대기 중에도 다른 요청이 막히지 않습니다. YOLO 추론은 `ui_detector._predict()`의 잠금으로 한 번에 하나만 실행됩니다.
 
 **`/detect` 응답 형태**
 ```json
@@ -560,7 +573,7 @@ app_name    : 앱 표시 이름 (예: "네이버 지도")
 - 크로스앱 이중 임계값 (해밍 ≤ 4 / 유사도 ≥ 0.95) + 응답 `cross_app` 플래그
 - 응답 `fallback` 플래그로 YOLO 탐지 실패율 추적 가능
 - `tests/test_detector.py`: 합성 스윕 + seed 스크린샷 conf 분포 + `/capture`(0.05) vs `/detect`(0.3) 비교
-- Gemini 안정화: 재시도·응답 검증·실패 시 DB 저장 차단·`/db/reanalyze`
+- Stage 3 안정화: 재시도·응답 검증·실패 시 DB 저장 차단·`/db/reanalyze`
 - (11-02) 캐시 정확도 평가셋 `tests/eval_cache.py` — seed 미사용 네이버지도 스크린샷 8장, 박스 289개, 라벨 324쌍
 - (11-02) Stage 1/2 모호성 거부 + `SIMILARITY_THRESHOLD` 0.91 → 틀린 캐시 히트 131개 → 20개
 - (11-02) 어긋난 seed bbox 71개 재지정 (648px 스크린샷 3장), 잘못된 캐시 항목 정리 도구 `tools/clean_db.py`
@@ -576,9 +589,13 @@ app_name    : 앱 표시 이름 (예: "네이버 지도")
   - 맞는 응답: 네이버 67, 구글 9, 카카오 13 / 틀린 응답 비율: 네이버 20.2%, 구글 25.0%, 카카오 35.0%
   - 역할 분류기 재현율: 네이버 61/111, 구글 10/29, 카카오 14/32
   - 한계: 기록 삭제용 작은 X가 다른 앱의 닫기 X와 CLIP 0.97 이상으로 같아 "닫기"로 판정됨 (그림이 같고 뜻은 맥락에 따라 다름)
+- (12-12) 실측 계측: `/capture`·`/detect` 요청마다 트랙·단계별 ms·해상도·패키지를 `backend/logs/requests.jsonl`에 기록 (`capture_log.py`, 요소 크롭·스크린샷 함께 저장), 앱은 `[bridgeui-timing]` 왕복 시간을 logcat에 출력, 집계는 `tools/summarize_log.py`
+- (12-12) 서버 응답 시간 (`tests/time_pipeline.py`, 평가셋 501박스): 캐시 응답 약 1.0~1.2초, 그중 YOLO 재탐지가 약 1초. DEEP은 약 3.2초
+- (12-12) Stage 3 모델 비교 7개 구성 (`tests/compare_vlm.py`) → Claude Sonnet 5.5 기본 + Gemini 2.5 Flash(추론 끔) 대체로 변경. 역할 일치 22/24, 실패 0, 중앙 2.0초
 
 **예정**
-- Stage별 히트율·응답시간 실측 (JSON Lines 구조화 로그, 실기기 필요)
+- 실기기 실측 (계측 코드 준비 완료, 기기 연결 후 `tools/summarize_log.py`로 집계)
+- `/detect` 때 탐지한 박스를 `/capture`에서 재사용해 YOLO 재탐지 약 1초 줄이기
 - 남은 오답 대응: 흰 원 안의 작은 아이콘끼리 pHash·CLIP이 비슷하게 보는 문제 (평가셋 기준 남은 틀린 히트 20개)
 - 평가셋 확장: 배민·코레일 등 다른 앱 화면, 라벨 2차 검토(현재 1차 라벨은 Claude 육안 판정)
 - 기기 확인 필요: 직전 앱 감지가 런처를 잡는지, 캡처 대상이 bridge_ui 자신인지, 캡처 해상도와 화면 크기 일치 여부
@@ -594,11 +611,11 @@ app_name    : 앱 표시 이름 (예: "네이버 지도")
 
 | 우선순위 | 환경 변수 | 용도 |
 |:---:|-----------|------|
-| **1순위** | `GEMINI_API_KEY` | Stage 3 Deep Track (Gemini 2.5 Flash Vision) — **필수** |
-| 2순위 | `ANTHROPIC_API_KEY` | 예비 키 (Claude Vision) |
+| **1순위** | `ANTHROPIC_API_KEY` | Stage 3 기본 모델 (Claude Sonnet 5.5). API 크레딧이 있어야 함 |
+| **2순위** | `GEMINI_API_KEY` | Stage 3 대체 모델 (Gemini 2.5 Flash). Claude 키가 없으면 이것만 사용 |
 
-> 현재 `deep_track.py`는 `GEMINI_API_KEY`만 읽습니다. `ANTHROPIC_API_KEY`로 자동 전환하는 코드는 아직 없습니다.
-> `GEMINI_API_KEY`가 없으면 서버는 뜨지만, 캐시 미스가 나는 순간 Stage 3가 실패해 "정보를 찾는 중입니다"를 반환합니다.
+> 둘 중 하나만 있어도 동작합니다. 둘 다 없으면 서버는 뜨지만, 캐시 미스가 나는 순간 Stage 3가 실패해 "정보를 찾는 중입니다"를 반환합니다.
+> Gemini 무료 키는 일일 한도가 있어 실험을 많이 돌리면 429로 막힙니다 (2026-12-12 비교 실험 중 소진 확인).
 
 ```bash
 # backend/.env
@@ -681,14 +698,14 @@ Android 설정 → 앱 → 특별한 앱 접근 권한 → 사용 정보 접근 
 | Backend | FastAPI (Python 3.12, 무거운 엔드포인트는 스레드풀 `def`) |
 | Vector DB | ChromaDB (cosine 유사도, PersistentClient, `backend/chroma_data/`) |
 | 임베딩 | CLIP `clip-ViT-B-32` (sentence-transformers) |
-| VLM | Gemini 2.5 Flash Vision (`google-genai`, `gemini-2.5-flash`) ✅ |
+| VLM | Claude Sonnet 5.5 (`anthropic`, `claude-sonnet-5-5`) 기본 + Gemini 2.5 Flash (`google-genai`, 추론 끔) 대체 ✅ |
 | UI 탐지 | OmniParser YOLOv8 (`microsoft/OmniParser-v2.0`, nc=1, 전체 스크린샷 입력) ✅ |
 | UI 선택 UX | `/detect` → 크롭 내 YOLO 박스 파란 테두리 표시 → 사용자 직접 탭 ✅ |
 | 앱 context | Android `UsageStatsManager` (직전 포그라운드 앱 패키지명 수집) ✅ |
 | 크로스앱 캐시 | `_APP_CATEGORIES` 4개 그룹 + 이중 임계값 ✅ |
 | Stage 1 캐시 | pHash (`imagehash>=4.3.0`) — 인메모리 스토어, 해밍 ≤ 8 / ≤ 4, <1ms ✅ |
 | DB 사전 구축 | `seed_db.py` — 5개 앱 142개 UI 요소 (다중 스크린샷, YOLO 크롭, 역할 라벨) ✅ |
-| 환경 변수 | `python-dotenv` — `backend/.env` 자동 로드 (1순위 `GEMINI_API_KEY`, 2순위 `ANTHROPIC_API_KEY`) ✅ |
+| 환경 변수 | `python-dotenv` — `backend/.env` 자동 로드 (1순위 `ANTHROPIC_API_KEY`, 2순위 `GEMINI_API_KEY`) ✅ |
 | 캡처 | Android MediaProjection API + ServiceConnection (Android 16 대응) ✅ |
 | 탐지 시각화 | `tools/visualize_detections.py` — YOLO bbox 시각화 및 seed bbox 탐색 ✅ |
 
@@ -729,12 +746,14 @@ bridge-ui/
 │   │   ├── ui_detector.py                   # OmniParser YOLOv8 Phase 3 + 구버전 패딩 폴백
 │   │   ├── hash_track.py                    # Stage 1: pHash 인메모리 스토어 + 크로스앱 임계값
 │   │   ├── fast_track.py                    # Stage 2: CLIP + 카테고리 $in 필터 + 크로스앱 임계값
-│   │   ├── deep_track.py                    # Stage 3: Gemini 2.5 Flash Vision 설명 생성
+│   │   ├── deep_track.py                    # Stage 3: Claude Sonnet 5.5 → Gemini 2.5 Flash 설명·역할 생성
 │   │   ├── roles.py                         # 기능적 역할 분류표 30종 + 표준 설명 (역할 기반 매칭용)
 │   │   └── role_classifier.py               # 역할 판정: easyocr 핵심어 → CLIP 이웃 역할 투표 → 위치 보정
 │   ├── tests/
 │   │   ├── eval_cache.py                    # 캐시 정확도 평가 (build / sheet / label / run)
-│   │   ├── eval/                            # boxes.json·labels.json·roles.json (crops/·sheets/는 gitignore)
+│   │   ├── eval/                            # boxes.json·labels.json·roles.json·vlm_compare/ (crops/·sheets/는 gitignore)
+│   │   ├── time_pipeline.py                 # 평가셋으로 /capture 단계별 서버 응답 시간 재현 측정
+│   │   ├── compare_vlm.py                   # Stage 3 후보 VLM 비교 (속도·실패·역할 일치·설명)
 │   │   ├── test_detector.py                 # OmniParser conf 분포·임계값 진단
 │   │   ├── test_stage2.py                   # Stage 2 CLIP 유사도 히트 검증
 │   │   ├── test_cache_pipeline.py           # 3단계 캐시 파이프라인 통합 테스트
@@ -742,10 +761,13 @@ bridge-ui/
 │   ├── tools/
 │   │   ├── visualize_detections.py          # YOLO 탐지 시각화 (bbox 좌표 탐색용)
 │   │   ├── clean_db.py                      # 잘못된 설명 캐시 항목 미리보기·삭제
+│   │   ├── summarize_log.py                 # 실측 요청 로그 앱·트랙별 집계 (+ logcat 왕복 시간)
 │   │   └── output/                          # 시각화 결과 PNG
 │   ├── chroma_data/                         # ChromaDB 저장소 (gitignore)
 │   ├── weights/icon_detect/model.pt         # OmniParser YOLOv8 가중치 (gitignore)
-│   ├── .env                                 # GEMINI_API_KEY, ANTHROPIC_API_KEY (gitignore)
+│   ├── .env                                 # ANTHROPIC_API_KEY, GEMINI_API_KEY (gitignore)
+│   ├── logs/                                # 실측 요청 로그 requests.jsonl + 크롭·스크린샷 (gitignore)
+│   ├── capture_log.py                       # /capture·/detect 요청 로그 (JSON Lines)
 │   ├── main.py                              # FastAPI: /capture /detect /db/reanalyze /db/count /
 │   └── requirements.txt                     # python-dotenv는 uvicorn[standard]로 설치됨
 ├── docs/변경이력_0511이후.md                 # 05-11~05-18 상세 변경 이력 (노션용 스냅샷)
@@ -769,9 +791,9 @@ bridge-ui/
 - Vector DB는 **ChromaDB** 사용. 컬렉션은 `get_collection()` 싱글턴으로만 접근할 것.
 - `/capture` 엔드포인트는 항상 `track`, `description`, `element_type`, `confidence`, `similarity`, `hamming`, `app_name` 필드를 포함한 JSON을 반환할 것. 정상 응답(hash/fast/role/deep)에는 `cross_app`, `fallback`, `role`도 포함할 것.
 - Stage 2.5(역할 판정) 결과는 DB에 저장하지 말 것. 판정 중 예외가 나면 로그만 남기고 Stage 3로 넘길 것.
-- `/detect` 엔드포인트는 YOLO 탐지만 수행하고 `elements` 배열과 `image_width`, `image_height`를 반환할 것 (pHash/CLIP/Gemini 호출 없음).
+- `/detect` 엔드포인트는 YOLO 탐지만 수행하고 `elements` 배열과 `image_width`, `image_height`를 반환할 것 (pHash/CLIP/VLM 호출 없음).
 - `/capture` 수신 시 `full_image` + 유효한 `crop_x1/y1/x2/y2`가 있으면 `detect_from_full_screenshot()` 사용, 아니면 `file`로 `detect_ui_element()` 구버전 폴백 사용.
-- `detect_from_full_screenshot()`이 반환한 `element_image_bytes`를 pHash·CLIP·Gemini Vision 모두에 사용할 것 (사용자 크롭이 아님).
+- `detect_from_full_screenshot()`이 반환한 `element_image_bytes`를 pHash·CLIP·VLM 모두에 사용할 것 (사용자 크롭이 아님).
 - Stage 1·2 검색에는 `_get_category_packages(app_package)`로 얻은 카테고리 패키지 목록과 `own_package=app_package`를 함께 넘겨 크로스앱 이중 임계값을 적용할 것.
 - Deep Track 결과가 `is_valid_description()`을 통과하지 못하면(실패·중계 메시지·잘린 문장) `"정보를 찾는 중입니다"`를 반환하고 **DB에 저장하지 말 것**.
 - 오류 응답에 예외 원문을 넣지 말고 `logger.exception()`으로 서버 로그에만 남길 것.
@@ -779,7 +801,7 @@ bridge-ui/
 - Stage 1/2 임계값·마진이나 seed를 바꾸면 `tests/eval_cache.py run`으로 틀린 히트 수를 확인할 것.
 - Deep Track 저장 후 `phash_register()`로 인메모리 스토어에 즉시 등록할 것.
 - 서버 시작 시 `lifespan`에서 CLIP·YOLO warmup 후 `phash_load(collection)`으로 기존 pHash를 일괄 로드할 것.
-- API 키는 `backend/.env`로 관리할 것 (1순위 `GEMINI_API_KEY`, 2순위 `ANTHROPIC_API_KEY`). `main.py` 상단에서 `load_dotenv()` 호출. 코드에 직접 삽입 금지.
+- API 키는 `backend/.env`로 관리할 것 (1순위 `ANTHROPIC_API_KEY`, 2순위 `GEMINI_API_KEY`). `main.py` 상단에서 `load_dotenv()` 호출. 코드에 직접 삽입 금지.
 
 ### seed_db 유지보수
 - 요소 추가 시 `UIElement` 목록의 `screenshot` 필드에 소속 스크린샷 파일명 지정.
@@ -835,7 +857,7 @@ def analyze_ui_element(image: bytes, metadata: dict) -> dict:
 코드 생성 전 아래 항목을 확인하세요.
 
 - [ ] 현재 로드맵 단계(섹션 2)에 해당하는 범위의 구현인가?
-- [ ] 캐시 파이프라인(Stage 1 pHash → Stage 2 CLIP → Stage 2.5 역할 → Stage 3 Gemini Deep Track) 순서를 따르는가?
+- [ ] 캐시 파이프라인(Stage 1 pHash → Stage 2 CLIP → Stage 2.5 역할 → Stage 3 VLM Deep Track) 순서를 따르는가?
 - [ ] UI 컴포넌트와 비즈니스 로직이 분리되어 있는가?
 - [ ] 모든 함수/클래스에 Docstring이 있는가?
 - [ ] 에러 및 지연 상황에 사용자 친화적 중계 메시지가 있는가?
@@ -848,9 +870,9 @@ def analyze_ui_element(image: bytes, metadata: dict) -> dict:
 - [ ] `/capture` 응답이 `track`, `description`, `element_type`, `confidence`, `similarity`, `hamming`, `app_name` (+정상 응답 시 `cross_app`, `fallback`) 필드를 포함하는가?
 - [ ] `/detect` 응답이 `elements` 배열과 `image_width`, `image_height`를 포함하는가?
 - [ ] `/capture`가 `full_image` 수신 시 `detect_from_full_screenshot()`을 호출하는가?
-- [ ] pHash·CLIP·Gemini Vision에 사용자 크롭이 아닌 `element_image_bytes`(YOLO 추출)를 사용하는가?
+- [ ] pHash·CLIP·VLM에 사용자 크롭이 아닌 `element_image_bytes`(YOLO 추출)를 사용하는가?
 - [ ] `ExtractedElement`에 `fullScreenshotBytes`와 `cropPx*` 좌표가 모두 포함되어 있는가?
 - [ ] seed_db 요소 추가 시 `UIElement.screenshot` 필드와 `APP_CONFIG` 파일 목록을 모두 업데이트하는가?
 - [ ] ChromaDB 메타데이터에 `phash` 필드가 포함되어 있는가?
 - [ ] Android 16 대응: `MediaProjectionForegroundService`가 `ServiceConnection.onServiceConnected`에서 시작되는가?
-- [ ] API 키가 `backend/.env`로 관리되고(1순위 `GEMINI_API_KEY`, 2순위 `ANTHROPIC_API_KEY`) 코드에 직접 삽입되지 않는가?
+- [ ] API 키가 `backend/.env`로 관리되고(1순위 `ANTHROPIC_API_KEY`, 2순위 `GEMINI_API_KEY`) 코드에 직접 삽입되지 않는가?

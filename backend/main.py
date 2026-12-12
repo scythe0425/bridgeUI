@@ -98,7 +98,8 @@ def _error_response(app_name: str, element_type: str | None = None,
 
 def _save_new_entry(image_bytes: bytes, vector: list[float] | None, description: str,
                     element_type: str, confidence: float | None, description_hint: str,
-                    app_package: str, app_name: str, filename: str, role: str) -> str:
+                    app_package: str, app_name: str, filename: str, role: str,
+                    model: str = "") -> str:
     """Deep Track 결과를 ChromaDB와 인메모리 pHash 스토어에 함께 저장합니다.
 
     Args:
@@ -111,7 +112,8 @@ def _save_new_entry(image_bytes: bytes, vector: list[float] | None, description:
         app_package: 앱 패키지명 (캐시 검색 필터 기준이므로 표시 이름을 넣으면 안 됨).
         app_name: 앱 표시 이름.
         filename: 메타데이터용 파일명.
-        role: Gemini가 고른 기능적 역할 (role track 이웃 투표에 쓰임).
+        role: VLM이 고른 기능적 역할 (role track 이웃 투표에 쓰임).
+        model: 설명을 만든 VLM 이름.
 
     Returns:
         새로 만든 문서 ID.
@@ -133,6 +135,7 @@ def _save_new_entry(image_bytes: bytes, vector: list[float] | None, description:
             "app_name": app_name,
             "phash": phash_to_str(ph),
             "role": role,
+            "model": model,
         }],
     )
     # 인메모리 pHash 스토어에도 즉시 등록 (다음 요청부터 Stage 1 히트 가능)
@@ -174,7 +177,7 @@ def receive_capture(
       STAGE 1 — pHash: 해밍 거리 ≤ 8(동일앱) / ≤ 4(크로스앱) → <1ms, track: "hash"
       STAGE 2 — CLIP 유사도: 코사인 ≥ 0.91(동일앱) / ≥ 0.95(크로스앱) → ~80ms, track: "fast"
       STAGE 2.5 — 역할 판정: 버튼 글자(OCR) 또는 CLIP 이웃의 역할 투표 → 표준 설명, ~150ms, track: "role"
-      STAGE 3 — Gemini Vision (Deep Track): 신규 설명 + 역할 생성 → 3~4s, track: "deep"
+      STAGE 3 — VLM (Deep Track, Claude Sonnet 5.5 → 실패 시 Gemini): 신규 설명 + 역할 생성 → ~3s, track: "deep"
     Stage 1/2는 설명이 다른 후보와 점수가 너무 가까우면 미스로 처리합니다.
     Stage 2.5 결과는 DB에 저장하지 않습니다 (잘못 판정한 역할이 캐시로 굳는 것을 막기 위해).
 
@@ -353,8 +356,9 @@ def receive_capture(
         _latest_doc_id = _save_new_entry(
             data, vector, deep.description, element_type, confidence,
             detection.get("description_hint", ""), app_package, app_name,
-            (file.filename if file else None) or "capture.png", deep.role,
+            (file.filename if file else None) or "capture.png", deep.role, deep.model,
         )
+        info["deep_model"] = deep.model
 
         response = {
             "track": "deep",
@@ -411,7 +415,7 @@ def detect_elements(
 
 @app.post("/db/reanalyze")
 def reanalyze() -> dict:
-    """마지막 캡처를 Stage 3(Gemini)으로 재분석해 캐시의 잘못된 설명을 바로잡습니다.
+    """마지막 캡처를 Stage 3(VLM)으로 재분석해 캐시의 잘못된 설명을 바로잡습니다.
 
     어떤 항목을 고칠지는 마지막 요청의 결과에 따라 다릅니다.
       - Deep Track으로 새로 저장했던 경우: 그 문서의 설명을 덮어씁니다.
@@ -440,7 +444,7 @@ def reanalyze() -> dict:
     )
 
     if deep is None or not is_valid_description(deep.description):
-        return {"ok": False, "error": "Gemini 분석 실패 — 잠시 후 다시 시도하세요."}
+        return {"ok": False, "error": "AI 분석 실패 — 잠시 후 다시 시도하세요."}
     description = deep.description
 
     target_id = _latest_doc_id
@@ -453,7 +457,8 @@ def reanalyze() -> dict:
             collection = get_collection()
             meta = collection.get(ids=[target_id], include=["metadatas"])["metadatas"][0]
             collection.update(ids=[target_id],
-                              metadatas=[{**meta, "description": description, "role": deep.role}])
+                              metadatas=[{**meta, "description": description, "role": deep.role,
+                                          "model": deep.model}])
             phash_register(target_id, phash_compute(_latest_image_bytes), description,
                            meta.get("element_type", element_type), meta.get("app_package", ""))
             action = "updated"
@@ -461,7 +466,7 @@ def reanalyze() -> dict:
             target_id = _save_new_entry(
                 _latest_image_bytes, None, description, element_type,
                 float((_latest_detection or {}).get("confidence") or 0),
-                "", _latest_app_package, _latest_app_name, "reanalyzed.png", deep.role,
+                "", _latest_app_package, _latest_app_name, "reanalyzed.png", deep.role, deep.model,
             )
             _latest_doc_id = target_id
             action = "added"
@@ -527,7 +532,7 @@ async def viewer() -> str:
             f'<p style="margin:8px 0 0;font-size:16px;color:#202124;">{desc}</p>'
             f'<button onclick="reanalyze()" style="margin-top:10px;padding:6px 16px;'
             f'background:#EA4335;color:white;border:none;border-radius:8px;'
-            f'font-size:13px;cursor:pointer;">🔄 재분석 (Gemini)</button>'
+            f'font-size:13px;cursor:pointer;">🔄 재분석 (AI)</button>'
             f'<span id="reanalyze-status" style="margin-left:10px;font-size:13px;color:#5F6368;"></span>'
             f'</div>'
         )
