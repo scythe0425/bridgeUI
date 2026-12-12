@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'capture_response.dart';
 import 'detected_ui_element.dart';
@@ -20,6 +21,8 @@ class CaptureSender {
   /// Returns:
   ///   [CaptureResponse] — track, description, elementType, similarity 포함.
   Future<CaptureResponse> send(ExtractedElement element) async {
+    // 실측용: 업로드부터 응답 수신까지 기기에서 잰 시간 (adb logcat의 flutter 태그로 수집)
+    final stopwatch = Stopwatch()..start();
     try {
       final uri = Uri.parse('$serverUrl/capture');
       final request = http.MultipartRequest('POST', uri)
@@ -50,10 +53,17 @@ class CaptureSender {
 
       final streamed = await request.send().timeout(const Duration(seconds: 30));
       final body = await streamed.stream.bytesToString();
-      if (streamed.statusCode == 200) return CaptureResponse.fromBody(body);
+      if (streamed.statusCode == 200) {
+        final response = CaptureResponse.fromBody(body);
+        debugPrint('[bridgeui-timing] capture ${stopwatch.elapsedMilliseconds}ms '
+            'track=${response.track} app=${element.appPackage}');
+        return response;
+      }
     } catch (_) {
       // 네트워크 오류 — 중계 메시지 반환
     }
+    debugPrint('[bridgeui-timing] capture ${stopwatch.elapsedMilliseconds}ms '
+        'track=client_error app=${element.appPackage}');
     return CaptureResponse.error();
   }
 
@@ -67,6 +77,7 @@ class CaptureSender {
   /// Returns:
   ///   탐지된 [DetectedUiElement] 목록. 실패 시 빈 리스트.
   Future<List<DetectedUiElement>> detect(List<int> screenshotBytes) async {
+    final stopwatch = Stopwatch()..start();
     try {
       final uri = Uri.parse('$serverUrl/detect');
       final request = http.MultipartRequest('POST', uri)
@@ -77,8 +88,14 @@ class CaptureSender {
         ));
       final streamed = await request.send().timeout(const Duration(seconds: 10));
       final body = await streamed.stream.bytesToString();
-      if (streamed.statusCode == 200) return DetectedUiElement.listFromJson(body);
+      if (streamed.statusCode == 200) {
+        final elements = DetectedUiElement.listFromJson(body);
+        debugPrint('[bridgeui-timing] detect ${stopwatch.elapsedMilliseconds}ms '
+            'count=${elements.length}');
+        return elements;
+      }
     } catch (_) {}
+    debugPrint('[bridgeui-timing] detect ${stopwatch.elapsedMilliseconds}ms count=error');
     return [];
   }
 }

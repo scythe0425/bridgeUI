@@ -1,6 +1,7 @@
 import base64
 import io
 import logging
+import time
 import uuid
 from datetime import datetime
 from contextlib import asynccontextmanager
@@ -13,6 +14,7 @@ from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import HTMLResponse
 from PIL import Image
 
+import capture_log
 from db.chroma_store import get_collection
 from pipeline.embedder import embed_image
 from pipeline.embedder import warmup as warmup_clip
@@ -193,10 +195,31 @@ def receive_capture(
     """
     global _latest_image_b64, _latest_image_bytes, _latest_full_image_bytes, _latest_doc_id
     global _latest_match, _latest_app_package, _latest_app_name
-    global _captured_at, _latest_detection, _latest_response
+    global _captured_at, _latest_detection
 
     _captured_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     display_name = app_name or app_package
+
+    # 실측 로그용 단계별 소요 시간(ms)과 요청 정보
+    t_start = time.perf_counter()
+    timings: dict[str, float] = {}
+    info: dict = {"app_package": app_package, "box": [crop_x1, crop_y1, crop_x2, crop_y2]}
+    images: dict = {}
+
+    def lap(name: str, since: float) -> float:
+        """since부터 지금까지의 시간을 timings[name]에 기록하고 현재 시각을 반환합니다."""
+        now = time.perf_counter()
+        timings[name] = round((now - since) * 1000, 1)
+        return now
+
+    def finish(response: dict) -> dict:
+        """응답을 뷰어 상태에 반영하고 실측 로그에 남긴 뒤 그대로 반환합니다."""
+        global _latest_response
+        _latest_response = response
+        timings["total_ms"] = round((time.perf_counter() - t_start) * 1000, 1)
+        capture_log.write("capture", {**info, **response, "timings": timings},
+                          element_png=images.get("element"), full_png=images.get("full"))
+        return response
 
     try:
         # ① UI 요소 탐지 — 신규(전체 스크린샷) 또는 구버전(크롭) 방식 선택
@@ -206,6 +229,7 @@ def receive_capture(
             and crop_y2 > crop_y1
         )
 
+        t = time.perf_counter()
         if use_full:
             full_data = full_image.file.read()
             detection = detect_from_full_screenshot(
@@ -217,7 +241,11 @@ def receive_capture(
             data = file.file.read()
             detection = detect_ui_element(data)
         else:
-            return _error_response(display_name)
+            return finish(_error_response(display_name))
+        t = lap("detect_ms", t)
+        screen = Image.open(io.BytesIO(full_data)).size if use_full else None
+        info["screen"] = list(screen) if screen else None
+        images["element"], images["full"] = data, full_data
 
         _latest_full_image_bytes = full_data
         _latest_image_b64 = base64.b64encode(data).decode()
@@ -237,7 +265,9 @@ def receive_capture(
 
         # STAGE 1: pHash
         hash_result = hash_search(data, app_packages=category_packages, own_package=app_package)
+        t = lap("hash_ms", t)
         if hash_result:
+            info["match_id"] = hash_result["id"]
             _latest_match = {"id": hash_result["id"], "track": "hash",
                              "hamming": int(hash_result["hamming"])}
             response = {
@@ -252,15 +282,17 @@ def receive_capture(
                 "fallback": fallback,
                 "role": None,
             }
-            _latest_response = response
-            return response
+            return finish(response)
 
         # ② CLIP 임베딩 생성
         vector = embed_image(data)
+        t = lap("embed_ms", t)
 
         # STAGE 2: CLIP 유사도
         fast_result = fast_search(vector, app_packages=category_packages, own_package=app_package)
+        t = lap("fast_ms", t)
         if fast_result:
+            info["match_id"] = fast_result["id"]
             _latest_match = {"id": fast_result["id"], "track": "fast", "hamming": None}
             response = {
                 "track": "fast",
@@ -274,8 +306,7 @@ def receive_capture(
                 "fallback": fallback,
                 "role": None,
             }
-            _latest_response = response
-            return response
+            return finish(response)
 
         # STAGE 2.5: 역할 판정 — 실패해도 Stage 3으로 넘어가도록 오류를 여기서 막습니다.
         role_result = None
@@ -283,11 +314,14 @@ def receive_capture(
             role_result = role_classify(
                 data, vector, get_collection(), category_packages, own_package=app_package,
                 box=(crop_x1, crop_y1, crop_x2, crop_y2) if use_full else None,
-                screen=Image.open(io.BytesIO(full_data)).size if use_full else None,
+                screen=screen,
             )
         except Exception:
             logger.exception("[/capture] 역할 판정 실패 — Stage 3으로 넘어갑니다")
+        t = lap("role_ms", t)
         if role_result:
+            info["role_source"] = role_result["source"]
+            info["role_text"] = role_result.get("text")
             response = {
                 "track": "role",
                 "description": role_result["description"],
@@ -300,8 +334,7 @@ def receive_capture(
                 "fallback": fallback,
                 "role": role_result["role"],
             }
-            _latest_response = response
-            return response
+            return finish(response)
 
         # STAGE 3: Deep Track — 전체 스크린샷을 함께 전달하여 화면 맥락 기반 설명 생성
         deep = deep_analyze(
@@ -311,11 +344,11 @@ def receive_capture(
             app_name=app_name,
             full_image_bytes=full_data,
         )
+        t = lap("deep_ms", t)
 
         # 실패·중계 메시지·잘린 응답은 저장하지 않고 중계 메시지만 반환
         if deep is None or not is_valid_description(deep.description):
-            _latest_response = _error_response(display_name, element_type, confidence)
-            return _latest_response
+            return finish(_error_response(display_name, element_type, confidence))
 
         _latest_doc_id = _save_new_entry(
             data, vector, deep.description, element_type, confidence,
@@ -335,14 +368,13 @@ def receive_capture(
             "fallback": fallback,
             "role": deep.role,
         }
-        _latest_response = response
-        return response
+        info["match_id"] = _latest_doc_id
+        return finish(response)
 
     except Exception:
         # 원인은 서버 로그에만 남기고, 사용자에게는 중계 메시지만 보냅니다.
         logger.exception("[/capture] 처리 실패")
-        _latest_response = _error_response(display_name)
-        return _latest_response
+        return finish(_error_response(display_name))
 
 
 @app.post("/detect")
@@ -363,11 +395,18 @@ def detect_elements(
           "image_height": int,
         }
     """
+    t_start = time.perf_counter()
     try:
-        return detect_all(full_image.file.read(), conf=0.3)
+        result = detect_all(full_image.file.read(), conf=0.3)
     except Exception:
         logger.exception("[/detect] 탐지 실패")
-        return {"elements": [], "image_width": 0, "image_height": 0}
+        result = {"elements": [], "image_width": 0, "image_height": 0}
+    capture_log.write("detect", {
+        "count": len(result["elements"]),
+        "screen": [result["image_width"], result["image_height"]],
+        "timings": {"total_ms": round((time.perf_counter() - t_start) * 1000, 1)},
+    })
+    return result
 
 
 @app.post("/db/reanalyze")
