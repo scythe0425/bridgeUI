@@ -53,5 +53,18 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- 직전 앱 감지에서 런처(홈 화면)를 제외하기 위해 홈 앱 목록을 조회합니다. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.HOME"/>
+        </intent>
+        <!-- 직전 앱의 표시 이름(getApplicationLabel)을 읽기 위한 대상 앱. 없으면 서버가 패키지명으로 이름을 정합니다. -->
+        <package android:name="com.nhn.android.nmap"/>
+        <package android:name="net.daum.android.map"/>
+        <package android:name="com.google.android.apps.maps"/>
+        <package android:name="com.tmap.app"/>
+        <package android:name="com.kakao.talk"/>
+        <package android:name="com.baemin.android"/>
+        <package android:name="mobi.korail.Talk"/>
     </queries>
 </manifest>

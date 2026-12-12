@@ -2,6 +2,7 @@ package com.bridgeui.bridge_ui
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.ComponentName
 import android.content.Context
@@ -173,31 +174,51 @@ class MainActivity : FlutterActivity() {
 
     /// UsageStatsManager로 직전 실행 앱의 패키지명과 앱 이름을 반환합니다.
     /// PACKAGE_USAGE_STATS 권한이 없으면 빈 값을 반환합니다.
+    ///
+    /// 사용 이벤트에서 마지막으로 화면에 올라온(RESUMED) 앱을 고릅니다.
+    /// 예전처럼 UsageStats.lastTimeUsed로 고르면 실행 중인 앱은 값이 열 때 시각에 머물러 있고,
+    /// 홈 화면은 떠난 시각으로 갱신돼 런처가 잡혔습니다 (2026-12-12 실기기에서 20건 중 10건).
+    /// 런처·시스템 UI·bridge_ui 자신은 제외합니다.
     private fun getForegroundApp(): Map<String, String> {
         return try {
             val usm = getSystemService(USAGE_STATS_SERVICE) as UsageStatsManager
             val now = System.currentTimeMillis()
-            val stats = usm.queryUsageStats(
-                UsageStatsManager.INTERVAL_DAILY,
-                now - 60_000L,
-                now,
-            )
-            val prev = stats
-                ?.filter { it.packageName != packageName && it.lastTimeUsed > 0 }
-                ?.maxByOrNull { it.lastTimeUsed }
+            val excluded = homePackages() + setOf(packageName, "com.android.systemui")
+            val resumedType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                UsageEvents.Event.ACTIVITY_RESUMED
+            } else {
+                @Suppress("DEPRECATION") UsageEvents.Event.MOVE_TO_FOREGROUND
+            }
 
-            if (prev == null) return mapOf("package" to "", "name" to "")
+            var prevPackage = ""
+            val events = usm.queryEvents(now - 10 * 60_000L, now)
+            val event = UsageEvents.Event()
+            while (events.hasNextEvent()) {
+                events.getNextEvent(event)
+                if (event.eventType == resumedType && event.packageName !in excluded) {
+                    prevPackage = event.packageName
+                }
+            }
+            if (prevPackage.isEmpty()) return mapOf("package" to "", "name" to "")
 
             val appName = try {
                 packageManager.getApplicationLabel(
-                    packageManager.getApplicationInfo(prev.packageName, 0)
+                    packageManager.getApplicationInfo(prevPackage, 0)
                 ).toString()
             } catch (_: PackageManager.NameNotFoundException) {
                 ""
             }
-            mapOf("package" to prev.packageName, "name" to appName)
+            mapOf("package" to prevPackage, "name" to appName)
         } catch (_: Exception) {
             mapOf("package" to "", "name" to "")
         }
+    }
+
+    /// 홈 화면(런처) 앱 패키지 목록. 기기마다 런처가 다르므로 HOME 인텐트로 조회합니다.
+    private fun homePackages(): Set<String> {
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        return packageManager.queryIntentActivities(home, 0)
+            .map { it.activityInfo.packageName }
+            .toSet()
     }
 }
