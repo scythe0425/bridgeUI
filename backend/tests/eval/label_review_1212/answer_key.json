@@ -1,0 +1,752 @@
+[
+ {
+  "key": "naver_map_5.png:542,277,767,378",
+  "id": "7ff6dca5c811",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   542,
+   277,
+   767,
+   378
+  ],
+  "screen_file": "2bab741c6b00.png",
+  "description": "음식점이나 카페처럼 이 종류에 해당하는 가까운 곳을 모아서 보여줘요. 원하는 종류의 가게를 쉽게 고를 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:688,2133,823,2262",
+  "id": "14f35b6aafb6",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   688,
+   2133,
+   823,
+   2262
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "내가 저장해 둔 장소나 항목을 모아서 볼 수 있어요. 자주 가는 곳을 빠르게 찾을 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_5.png:249,2122,391,2276",
+  "id": "787d630c68b4",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   249,
+   2122,
+   391,
+   2276
+  ],
+  "screen_file": "2bab741c6b00.png",
+  "description": "버스나 지하철로 가는 방법을 보여줘요. 어디서 갈아타는지와 걸리는 시간을 알 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_6.png:0,2137,1080,2337",
+  "id": "6d18e9642450",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   0,
+   2137,
+   1080,
+   2337
+  ],
+  "screen_file": "3fee8b8f6d40.png",
+  "description": "고른 경로로 길 안내를 시작해요. 이동하는 동안 어느 쪽으로 가야 하는지 차례로 알려줘요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:29,100,567,275",
+  "id": "3a29def53dfb",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   29,
+   100,
+   567,
+   275
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "찾고 싶은 장소나 내용을 글자로 입력해서 찾을 수 있어요. 누르면 검색어를 입력하는 칸이 열려요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:270,2125,370,2275",
+  "id": "da22dddb706c",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   270,
+   2125,
+   370,
+   2275
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "음식점이나 서비스를 미리 예약할 수 있는 화면이에요. 가고 싶은 곳을 미리 예약해 두세요.",
+  "first_label": true
+ },
+ {
+  "key": "kakao_map_search.png:786,869,980,975",
+  "id": "3520419ee0bb",
+  "track": "role",
+  "app": "카카오맵",
+  "box": [
+   786,
+   869,
+   980,
+   975
+  ],
+  "screen_file": "e1b0aa70c7dd.png",
+  "description": "목적지까지 가는 길을 찾아주는 버튼이에요. 누르면 출발지와 도착지를 정하는 화면이 나와요.",
+  "first_label": false
+ },
+ {
+  "key": "naver_map_directions_2.png:966,1404,1034,1482",
+  "id": "8d0ea93a4147",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   966,
+   1404,
+   1034,
+   1482
+  ],
+  "screen_file": "e1c8e35c6a3e.png",
+  "description": "지금 떠 있는 창이나 화면을 닫아요. 누르면 원래 보던 화면이 다시 보여요.",
+  "first_label": false
+ },
+ {
+  "key": "naver_map_2.png:210,2124,422,2276",
+  "id": "e7505a2cb564",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   210,
+   2124,
+   422,
+   2276
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "음식점이나 서비스를 미리 예약할 수 있는 화면이에요. 가고 싶은 곳을 미리 예약해 두세요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_5.png:904,561,1040,704",
+  "id": "ecc3e041133a",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   904,
+   561,
+   1040,
+   704
+  ],
+  "screen_file": "2bab741c6b00.png",
+  "description": "지도 보는 방식을 바꿀 수 있어요. 위성사진이나 교통 정보 등을 켜고 끌 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_3.png:45,1827,253,1944",
+  "id": "d846d1f93239",
+  "track": "hash",
+  "app": "네이버 지도",
+  "box": [
+   45,
+   1827,
+   253,
+   1944
+  ],
+  "screen_file": "69d6c8392917.png",
+  "description": "이 장소에 바로 전화를 걸 수 있어요. 영업 시간이나 예약을 확인하고 싶을 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:911,588,1054,728",
+  "id": "c48f6c91a75b",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   911,
+   588,
+   1054,
+   728
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "이 장소를 내 저장 목록에 담아 둬요. 다음에 다시 찾기 쉬워요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_2.png:964,1060,1037,1138",
+  "id": "e6a7436bd602",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   964,
+   1060,
+   1037,
+   1138
+  ],
+  "screen_file": "e1c8e35c6a3e.png",
+  "description": "지금 떠 있는 창이나 화면을 닫아요. 누르면 원래 보던 화면이 다시 보여요.",
+  "first_label": false
+ },
+ {
+  "key": "naver_map_3.png:842,1328,899,1383",
+  "id": "1a79b0fdaf93",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   842,
+   1328,
+   899,
+   1383
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "미리 저장해 둔 집 주소로 바로 길을 찾아요. 집에 돌아갈 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:831,284,1080,414",
+  "id": "1362a679549c",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   831,
+   284,
+   1080,
+   414
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "음식점이나 카페처럼 이 종류에 해당하는 가까운 곳을 모아서 보여줘요. 원하는 종류의 가게를 쉽게 고를 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:735,117,837,242",
+  "id": "fc1361d165d7",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   735,
+   117,
+   837,
+   242
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "내 계정 정보와 저장한 장소를 확인할 수 있어요. 로그인 상태도 여기서 볼 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions.png:655,146,753,211",
+  "id": "5317ce95e391",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   655,
+   146,
+   753,
+   211
+  ],
+  "screen_file": "48d5212fdbbf.png",
+  "description": "찾고 싶은 장소나 내용을 글자로 입력해서 찾을 수 있어요. 누르면 검색어를 입력하는 칸이 열려요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_5.png:213,2119,430,2289",
+  "id": "2991066f540c",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   213,
+   2119,
+   430,
+   2289
+  ],
+  "screen_file": "2bab741c6b00.png",
+  "description": "버스나 지하철로 가는 방법을 보여줘요. 어디서 갈아타는지와 걸리는 시간을 알 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:569,286,822,405",
+  "id": "61ce71cdf454",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   569,
+   286,
+   822,
+   405
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "음식점이나 카페처럼 이 종류에 해당하는 가까운 곳을 모아서 보여줘요. 원하는 종류의 가게를 쉽게 고를 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_4.png:905,418,1039,553",
+  "id": "01b079a35e89",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   905,
+   418,
+   1039,
+   553
+  ],
+  "screen_file": "ddd10a6a79d3.png",
+  "description": "실제 거리를 찍은 사진으로 주변 모습을 볼 수 있어요. 가려는 곳이 어떻게 생겼는지 미리 확인할 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "kakao_map_directions.png:46,1530,1042,1643",
+  "id": "eb6ebc8a5dda",
+  "track": "hash",
+  "app": "카카오맵",
+  "box": [
+   46,
+   1530,
+   1042,
+   1643
+  ],
+  "screen_file": "69c5c8634a97.png",
+  "description": "이 장소까지 가는 길을 찾아줘요. 누르면 출발지와 이동 방법을 고르는 화면이 나와요.",
+  "first_label": false
+ },
+ {
+  "key": "naver_map_directions_3.png:905,129,1014,231",
+  "id": "bb235a50bd8e",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   905,
+   129,
+   1014,
+   231
+  ],
+  "screen_file": "69d6c8392917.png",
+  "description": "지금 떠 있는 창이나 화면을 닫아요. 누르면 원래 보던 화면이 다시 보여요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions.png:195,297,271,374",
+  "id": "a321dd94513d",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   195,
+   297,
+   271,
+   374
+  ],
+  "screen_file": "48d5212fdbbf.png",
+  "description": "이 장소를 내 저장 목록에 담아 둬요. 다음에 다시 찾기 쉬워요.",
+  "first_label": false
+ },
+ {
+  "key": "kakao_map_search.png:545,868,773,975",
+  "id": "bbf8cfd46b6f",
+  "track": "role",
+  "app": "카카오맵",
+  "box": [
+   545,
+   868,
+   773,
+   975
+  ],
+  "screen_file": "e1b0aa70c7dd.png",
+  "description": "버스나 지하철로 가는 방법을 보여줘요. 어디서 갈아타는지와 걸리는 시간을 알 수 있어요.",
+  "first_label": false
+ },
+ {
+  "key": "naver_map_directions_3.png:376,1426,590,1494",
+  "id": "e9cfdbc1df04",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   376,
+   1426,
+   590,
+   1494
+  ],
+  "screen_file": "69d6c8392917.png",
+  "description": "결과를 보여주는 순서나 조건을 바꿔요. 원하는 결과를 먼저 보고 싶을 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:884,102,1040,250",
+  "id": "c5aee8209927",
+  "track": "hash",
+  "app": "네이버 지도",
+  "box": [
+   884,
+   102,
+   1040,
+   250
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "이 버튼을 누르면 길 안내를 받을 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:783,1327,839,1383",
+  "id": "13839efb8090",
+  "track": "hash",
+  "app": "네이버 지도",
+  "box": [
+   783,
+   1327,
+   839,
+   1383
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "미리 저장해 둔 집 주소로 바로 길을 찾아요. 집에 돌아갈 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_6.png:18,1770,523,2118",
+  "id": "04410dc49a5e",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   18,
+   1770,
+   523,
+   2118
+  ],
+  "screen_file": "3fee8b8f6d40.png",
+  "description": "선택한 경로로 길 안내를 시작해요. 이 버튼을 누르면 목소리로 길을 알려줘요.",
+  "first_label": false
+ },
+ {
+  "key": "google_map_directions.png:107,124,891,277",
+  "id": "c96592a6db75",
+  "track": "role",
+  "app": "구글 지도",
+  "box": [
+   107,
+   124,
+   891,
+   277
+  ],
+  "screen_file": "a1cc60b141da.png",
+  "description": "출발하는 곳이나 도착하는 곳을 입력하는 칸이에요. 눌러서 장소 이름이나 주소를 넣으면 돼요.",
+  "first_label": true
+ },
+ {
+  "key": "kakao_map_search.png:715,297,946,375",
+  "id": "84e6df6318d3",
+  "track": "role",
+  "app": "카카오맵",
+  "box": [
+   715,
+   297,
+   946,
+   375
+  ],
+  "screen_file": "e1b0aa70c7dd.png",
+  "description": "음식점이나 카페처럼 이 종류에 해당하는 가까운 곳을 모아서 보여줘요. 원하는 종류의 가게를 쉽게 고를 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "google_map_search.png:31,318,148,440",
+  "id": "0d19fbdc10b9",
+  "track": "fast",
+  "app": "구글 지도",
+  "box": [
+   31,
+   318,
+   148,
+   440
+  ],
+  "screen_file": "4c84b2bcaf60.png",
+  "description": "미리 저장해 둔 집 주소로 바로 길을 찾아요. 집에 돌아갈 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_3.png:43,2209,253,2318",
+  "id": "53f46e19cfec",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   43,
+   2209,
+   253,
+   2318
+  ],
+  "screen_file": "69d6c8392917.png",
+  "description": "이 장소에 바로 전화를 걸 수 있어요. 영업시간이나 예약을 물어볼 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "google_map_directions.png:919,1397,1026,1508",
+  "id": "bb655a462500",
+  "track": "fast",
+  "app": "구글 지도",
+  "box": [
+   919,
+   1397,
+   1026,
+   1508
+  ],
+  "screen_file": "a1cc60b141da.png",
+  "description": "장소 정보 창을 닫아요. 누르면 지도 화면으로 돌아가요.",
+  "first_label": true
+ },
+ {
+  "key": "kakao_map_search.png:172,1784,278,1903",
+  "id": "3873a9fe50fb",
+  "track": "hash",
+  "app": "카카오맵",
+  "box": [
+   172,
+   1784,
+   278,
+   1903
+  ],
+  "screen_file": "e1b0aa70c7dd.png",
+  "description": "이 장소에 바로 전화를 걸 수 있어요. 영업시간이나 예약을 물어볼 때 눌러요.",
+  "first_label": false
+ },
+ {
+  "key": "kakao_map_search.png:919,1921,1063,2038",
+  "id": "c67628a11d51",
+  "track": "role",
+  "app": "카카오맵",
+  "box": [
+   919,
+   1921,
+   1063,
+   2038
+  ],
+  "screen_file": "e1b0aa70c7dd.png",
+  "description": "지금 떠 있는 창이나 화면을 닫아요. 누르면 원래 보던 화면이 다시 보여요.",
+  "first_label": false
+ },
+ {
+  "key": "google_map_search.png:159,317,373,439",
+  "id": "9db2e2e46efa",
+  "track": "role",
+  "app": "구글 지도",
+  "box": [
+   159,
+   317,
+   373,
+   439
+  ],
+  "screen_file": "4c84b2bcaf60.png",
+  "description": "미리 저장해 둔 집 주소로 바로 길을 찾아요. 집에 돌아갈 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:47,2124,161,2277",
+  "id": "979a3769c494",
+  "track": "hash",
+  "app": "네이버 지도",
+  "box": [
+   47,
+   2124,
+   161,
+   2277
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "주변 맛집, 카페, 명소 등을 추천받을 볼 수 있는 화면이에요. 새로운 장소를 발견하고 싶을 때 눌러보세요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_3.png:779,123,878,231",
+  "id": "9326a3be0acd",
+  "track": "hash",
+  "app": "네이버 지도",
+  "box": [
+   779,
+   123,
+   878,
+   231
+  ],
+  "screen_file": "69d6c8392917.png",
+  "description": "이것을 누르면 말로 목적지를 찾을 수 있어요. 글자를 쓰지 않고 말로 편하게 검색하는 기능입니다.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:905,564,1032,696",
+  "id": "de1b77247a69",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   905,
+   564,
+   1032,
+   696
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "지도 보는 방식을 바꿀 수 있어요. 위성사진이나 교통 정보 등을 켜고 끌 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_4.png:801,19,846,85",
+  "id": "b1d7320cdfa3",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   801,
+   19,
+   846,
+   85
+  ],
+  "screen_file": "ddd10a6a79d3.png",
+  "description": "현재 지도에서 보고 있는 위치를 내 장소로 저장할 수 있어요. 나중에 다시 찾고 싶은 곳을 저장해 보세요.",
+  "first_label": false
+ },
+ {
+  "key": "kakao_map_directions.png:195,561,399,702",
+  "id": "6b060e4b5210",
+  "track": "role",
+  "app": "카카오맵",
+  "box": [
+   195,
+   561,
+   399,
+   702
+  ],
+  "screen_file": "69c5c8634a97.png",
+  "description": "결과를 보여주는 순서나 조건을 바꿔요. 원하는 결과를 먼저 보고 싶을 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:903,1073,1040,1213",
+  "id": "191b015d8baa",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   903,
+   1073,
+   1040,
+   1213
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "지금 내가 있는 위치로 지도를 이동해요. 누르면 현재 위치가 화면 가운데에 나와요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_directions_3.png:908,608,1047,743",
+  "id": "e03e56455fe1",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   908,
+   608,
+   1047,
+   743
+  ],
+  "screen_file": "69d6c8392917.png",
+  "description": "이 장소를 내 저장 목록에 담아 둬요. 다음에 다시 찾기 쉬워요.",
+  "first_label": true
+ },
+ {
+  "key": "google_map_search.png:168,1921,275,2038",
+  "id": "abfbdc178b6e",
+  "track": "hash",
+  "app": "구글 지도",
+  "box": [
+   168,
+   1921,
+   275,
+   2038
+  ],
+  "screen_file": "4c84b2bcaf60.png",
+  "description": "미리 저장해 둔 집 주소로 바로 길을 찾아요. 집에 돌아갈 때 눌러요.",
+  "first_label": false
+ },
+ {
+  "key": "naver_map_4.png:242,2115,408,2294",
+  "id": "bd18111105a4",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   242,
+   2115,
+   408,
+   2294
+  ],
+  "screen_file": "ddd10a6a79d3.png",
+  "description": "버스나 지하철로 가는 방법을 보여줘요. 어디서 갈아타는지와 걸리는 시간을 알 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:273,2134,369,2265",
+  "id": "c946467c6044",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   273,
+   2134,
+   369,
+   2265
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "버스나 지하철로 가는 방법을 보여줘요. 어디서 갈아타는지와 걸리는 시간을 알 수 있어요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_2.png:912,1680,1053,1834",
+  "id": "16c3a2482fac",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   912,
+   1680,
+   1053,
+   1834
+  ],
+  "screen_file": "5dcdcb6509c5.png",
+  "description": "지금 내가 있는 위치로 지도를 이동해요. 누르면 현재 위치가 화면 가운데에 나와요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_3.png:69,121,171,231",
+  "id": "a0abc922fdbb",
+  "track": "fast",
+  "app": "네이버 지도",
+  "box": [
+   69,
+   121,
+   171,
+   231
+  ],
+  "screen_file": "2c8293a1c725.png",
+  "description": "가고 싶은 장소나 주소를 입력해서 찾을 수 있어요. 누르면 글자를 입력하는 화면이 나와요.",
+  "first_label": true
+ },
+ {
+  "key": "naver_map_5.png:871,2123,1058,2270",
+  "id": "3082a8d3ecf4",
+  "track": "role",
+  "app": "네이버 지도",
+  "box": [
+   871,
+   2123,
+   1058,
+   2270
+  ],
+  "screen_file": "2bab741c6b00.png",
+  "description": "숨어 있는 기능 목록을 열어요. 다른 기능을 찾을 때 눌러요.",
+  "first_label": true
+ },
+ {
+  "key": "kakao_map_search.png:73,151,156,244",
+  "id": "84eacb068d3e",
+  "track": "fast",
+  "app": "카카오맵",
+  "box": [
+   73,
+   151,
+   156,
+   244
+  ],
+  "screen_file": "e1b0aa70c7dd.png",
+  "description": "이전 화면으로 돌아가는 버튼이에요. 길찾기를 그만하고 지도로 돌아갈 때 눌러요.",
+  "first_label": true
+ }
+]
