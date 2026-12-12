@@ -272,6 +272,29 @@ def apply_labels(judgements: str) -> None:
     print(f"[label] {count}개 반영 → {LABELS_FILE}")
 
 
+def _boxes_by_screenshot(boxes: list[dict]) -> dict[str, list[tuple]]:
+    """스크린샷별 박스 목록 (화면 맥락 신호용, /detect와 같은 conf 0.3 박스)."""
+    out: dict[str, list[tuple]] = {}
+    for b in boxes:
+        out.setdefault(b["screenshot"], []).append(tuple(b["box"]))
+    return out
+
+
+_LIST_BOX_CACHE: dict[str, list[tuple]] = {}
+
+
+def _list_boxes(screenshot: str) -> list[tuple]:
+    """목록 반복 판별용 박스 (conf ≥ LIST_CONF) — /capture와 같은 기준으로 스크린샷마다 한 번 탐지."""
+    if screenshot not in _LIST_BOX_CACHE:
+        from PIL import Image
+        from pipeline.screen_context import LIST_CONF
+        from pipeline.ui_detector import _predict
+        result = _predict(Image.open(SCREENSHOT_DIR / screenshot).convert("RGB"), LIST_CONF)
+        b = result[0].boxes if result else None
+        _LIST_BOX_CACHE[screenshot] = [tuple(float(v) for v in b.xyxy[i].tolist()) for i in range(len(b))] if b is not None else []
+    return _LIST_BOX_CACHE[screenshot]
+
+
 def run() -> None:
     """/capture와 같은 순서로 Stage 1 → 2 → 2.5(역할)를 호출해 맞은·틀린 응답과 미스를 셉니다.
 
@@ -284,10 +307,12 @@ def run() -> None:
     from pipeline.fast_track import search as fast_search
     from pipeline.hash_track import load_from_collection, search as hash_search
     from pipeline.role_classifier import classify as role_classify
+    from pipeline.screen_context import system_area
 
     boxes = _load_json(BOXES_FILE, [])
     if not boxes:
         sys.exit("boxes.json이 없습니다. 먼저 build를 실행하세요.")
+    shot_boxes = _boxes_by_screenshot(boxes)
     labels = _load_json(LABELS_FILE, {})
     roles = _load_json(ROLES_FILE, {})
     collection = get_collection()
@@ -306,6 +331,15 @@ def run() -> None:
         stats["total"] += 1
         cats = _category_packages(pkg)
         crop = (CROP_DIR / b["crop"]).read_bytes()
+        if b["screenshot"] not in sizes:
+            sizes[b["screenshot"]] = Image.open(SCREENSHOT_DIR / b["screenshot"]).size
+        # /capture와 같이 키보드 자판은 캐시 전에 역할로 답함 (Stage 2.5로 채점)
+        system = system_area(tuple(b["box"]), shot_boxes[b["screenshot"]], sizes[b["screenshot"]])
+        if system:
+            truth = roles.get(b["key"])
+            verdict = None if truth is None else system == truth
+            stats["role_unlabeled" if verdict is None else ("role_ok" if verdict else "role_bad")] += 1
+            continue
         result = hash_search(crop, app_packages=cats, own_package=pkg)
         track = "hash"
         vector = None
@@ -316,10 +350,9 @@ def run() -> None:
         if result:
             verdict = labels.get(b["key"], {}).get(result["description"])
         else:
-            if b["screenshot"] not in sizes:
-                sizes[b["screenshot"]] = Image.open(SCREENSHOT_DIR / b["screenshot"]).size
             result = role_classify(crop, vector, collection, cats, own_package=pkg,
-                                   box=tuple(b["box"]), screen=sizes[b["screenshot"]])
+                                   box=tuple(b["box"]), screen=sizes[b["screenshot"]],
+                                   boxes=_list_boxes(b["screenshot"]))
             track = "role"
             if not result:
                 stats["miss"] += 1
@@ -383,7 +416,8 @@ def role_run() -> None:
             sizes[b["screenshot"]] = Image.open(SCREENSHOT_DIR / b["screenshot"]).size
         crop = (CROP_DIR / b["crop"]).read_bytes()
         result = classify(crop, embed_image(crop), collection, _category_packages(pkg),
-                          own_package=pkg, box=tuple(b["box"]), screen=sizes[b["screenshot"]])
+                          own_package=pkg, box=tuple(b["box"]), screen=sizes[b["screenshot"]],
+                          boxes=_list_boxes(b["screenshot"]))
         if result is None:
             continue
         if result["role"] == truth:

@@ -31,6 +31,8 @@ from pipeline.fast_track import search as fast_search
 from pipeline.role_classifier import classify as role_classify
 from pipeline.role_classifier import warmup as warmup_ocr
 from pipeline.deep_track import FALLBACK_MESSAGE, analyze as deep_analyze, is_valid_description
+from pipeline.roles import role_description
+from pipeline.screen_context import system_area
 
 logger = logging.getLogger("bridgeui")
 
@@ -266,6 +268,26 @@ def receive_capture(
 
         fallback = detection.get("fallback", False)
 
+        # 화면 맥락: 키보드 자판은 앱의 버튼이 아니므로 캐시·VLM 없이 바로 안내합니다.
+        # (오프라인 평가에서 키보드 영역의 캐시 응답 4건은 모두 다른 앱 버튼으로 착각한 오답이었음)
+        context_boxes = detection.get("boxes", [])
+        box = (crop_x1, crop_y1, crop_x2, crop_y2) if use_full else None
+        system = system_area(box, context_boxes, screen) if box else None
+        if system:
+            info["system_area"] = system
+            return finish({
+                "track": "role",
+                "description": role_description(system),
+                "element_type": element_type,
+                "confidence": confidence,
+                "similarity": None,
+                "hamming": None,
+                "app_name": display_name,
+                "cross_app": False,
+                "fallback": fallback,
+                "role": system,
+            })
+
         # STAGE 1: pHash
         hash_result = hash_search(data, app_packages=category_packages, own_package=app_package)
         t = lap("hash_ms", t)
@@ -316,8 +338,7 @@ def receive_capture(
         try:
             role_result = role_classify(
                 data, vector, get_collection(), category_packages, own_package=app_package,
-                box=(crop_x1, crop_y1, crop_x2, crop_y2) if use_full else None,
-                screen=screen,
+                box=box, screen=screen, boxes=detection.get("list_boxes", []),
             )
         except Exception:
             logger.exception("[/capture] 역할 판정 실패 — Stage 3으로 넘어갑니다")

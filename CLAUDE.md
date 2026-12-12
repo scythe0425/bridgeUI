@@ -61,6 +61,8 @@ Claude는 코드 작성 전 현재 단계를 확인하고, 해당 단계 범위 
       (full_image 전체 스크린샷 + crop_x1/y1/x2/y2(=YOLO bbox) + app_package + app_name)
   ⑨  OmniParser YOLOv8 → 전체 화면 탐지(conf 0.05) → 크롭 중심에 가장 가까운 박스 선택
       └─ fallback: 후보 박스 없으면 사용자 크롭 좌표 직접 사용 (fallback: true)
+  ⑨-1 화면 맥락 — 같은 탐지 결과의 화면 전체 박스(conf ≥ 0.3)로 키보드 판별 (pipeline/screen_context.py)
+      └─ 키보드 자판 → 캐시·VLM 없이 역할 표준 설명 즉시 반환 (track: "role", DB 저장 안 함)
   ⑩  앱 카테고리 결정 — _get_category_packages(app_package)
       └─ 예) 카카오맵 → [네이버 지도, 카카오맵, 구글 지도, 티맵]
   ⑪  Stage 1 — pHash: 해밍 거리 ≤ 8(동일앱) / ≤ 4(크로스앱) → 즉시 반환 (<1ms, track: "hash")
@@ -69,9 +71,10 @@ Claude는 코드 작성 전 현재 단계를 확인하고, 해당 단계 범위 
       └─ Stage 1·2 모두 설명이 다른 후보와 점수가 너무 가까우면 미스 (모호성 거부)
       └─ 캐시 미스 → Stage 2.5
   ⑫-1 Stage 2.5 — 역할 판정: 버튼 글자(OCR 핵심어) 또는 CLIP 이웃 역할 투표 → 역할 표준 설명 (~150ms, track: "role")
+      ├─ 화면 맥락: "닫기" X가 목록의 줄마다 반복되면(conf ≥ 0.1 박스로 판별) "목록 항목 지우기"(delete_item)로 바꿈
       └─ DB 저장 안 함 / 판정 보류 → Stage 3
   ⑬  Stage 3 — VLM (Claude Sonnet 5.5 → 실패 시 Gemini 2.5 Flash): 전체 스크린샷 + 요소 이미지 + "{app_name} 앱 화면" 프롬프트
-      ├─ JSON 구조화 출력으로 설명 + 역할(roles.py 30종 또는 other)을 함께 받음
+      ├─ JSON 구조화 출력으로 설명 + 역할(roles.py 32종 또는 other)을 함께 받음
       ├─ 성공 → ChromaDB 저장 (pHash·CLIP·description·role) + 인메모리 pHash 스토어 즉시 등록
       └─ 3회 재시도 후 실패 → "정보를 찾는 중입니다" 반환, DB 저장 안 함
   ⑭  최종 JSON 응답 { track, description, element_type, confidence, similarity, hamming, app_name, cross_app, fallback, role }
@@ -598,13 +601,18 @@ app_name    : 앱 표시 이름 (예: "네이버 지도")
   - 정답 78%·부분 13%·오답 10%. 오답은 로드뷰 버튼(아이콘만으로 기능 불명)·FAST 모양 착각, 부분 정답은 다른 앱 캐시의 화면 의존 내용
   - 측정 중 직전 앱 감지가 런처를 잡는 결함 발견·수정 (`MainActivity.getForegroundApp`, 사용 이벤트 기반)
 
+- (12-12) 화면 맥락 신호 (`pipeline/screen_context.py`, REPORT.md §3.11): 키보드 자판은 캐시·VLM 없이 고정 안내, 목록 줄마다 반복되는 X는 `delete_item`
+  - 오프라인 501박스: 틀린 응답 27 → 18, 키보드 제외 틀린 응답 비율 23.3% → 16.1%, VLM 호출 385 → 271
+  - 실기기: 목록 X 3/3 `delete_item`, 진짜 닫기 X는 그대로, 키보드 1/1. 기존 72건 재실행 시 바뀌는 응답 0 (부작용 없음)
+  - 목록 판별은 conf 0.1 박스 (0.3은 실기기에서 줄 머리 아이콘을 놓쳤고 0.05는 진짜 닫기를 오판). 상태 표시줄은 앱에서 선택할 수 없어, 스크롤 막대는 평가셋에서 잡히지 않아 뺌
+
 **예정**
+- 레이아웃 영역 일치 (캐시 항목에 영역 이름 저장 후 Stage 1·2에서 영역이 다르면 미스) — 절대 좌표 규칙은 실기기에서 정답을 잃어 상대 영역으로 설계 필요
 - 다른 앱과 공유할 때 화면 의존 내용(장소 이름 등)이 섞이지 않도록 공유용 일반 설명 분리
 - 실기기 오답 UI(네이버 로드뷰 등) seed 보강
 - `/detect` 때 탐지한 박스를 `/capture`에서 재사용해 YOLO 재탐지 약 1초 줄이기
 - 남은 오답 대응: 흰 원 안의 작은 아이콘끼리 pHash·CLIP이 비슷하게 보는 문제 (평가셋 기준 남은 틀린 히트 20개)
 - 평가셋 확장: 배민·코레일 등 다른 앱 화면 (라벨은 12-12 표본 50건 2차 검토 — 일치 87%, 카파 0.59)
-- 키보드 자판·스크롤 막대 등 시스템 요소를 탐지 단계에서 제외
 - 모양이 다른 동일 기능 UI의 역할 기반 매칭 (CLIP만으로는 불가)
 - 요소 유형별 차등 임계값, 앱 카테고리 자동 분류
 - seed_db 대상 앱 추가, 노년층 사용성 테스트
@@ -753,8 +761,9 @@ bridge-ui/
 │   │   ├── hash_track.py                    # Stage 1: pHash 인메모리 스토어 + 크로스앱 임계값
 │   │   ├── fast_track.py                    # Stage 2: CLIP + 카테고리 $in 필터 + 크로스앱 임계값
 │   │   ├── deep_track.py                    # Stage 3: Claude Sonnet 5.5 → Gemini 2.5 Flash 설명·역할 생성
-│   │   ├── roles.py                         # 기능적 역할 분류표 30종 + 표준 설명 (역할 기반 매칭용)
-│   │   └── role_classifier.py               # 역할 판정: easyocr 핵심어 → CLIP 이웃 역할 투표 → 위치 보정
+│   │   ├── roles.py                         # 기능적 역할 분류표 32종(키보드 자판 포함) + 표준 설명
+│   │   ├── role_classifier.py               # 역할 판정: easyocr 핵심어 → CLIP 이웃 역할 투표 → 위치·목록 보정
+│   │   └── screen_context.py                # 화면 맥락 신호: 키보드 자판, 목록 반복
 │   ├── tests/
 │   │   ├── eval_cache.py                    # 캐시 정확도 평가 (build / sheet / label / run)
 │   │   ├── eval/                            # boxes.json·labels.json·roles.json·vlm_compare/ (crops/·sheets/는 gitignore)
@@ -797,6 +806,8 @@ bridge-ui/
 - Vector DB는 **ChromaDB** 사용. 컬렉션은 `get_collection()` 싱글턴으로만 접근할 것.
 - `/capture` 엔드포인트는 항상 `track`, `description`, `element_type`, `confidence`, `similarity`, `hamming`, `app_name` 필드를 포함한 JSON을 반환할 것. 정상 응답(hash/fast/role/deep)에는 `cross_app`, `fallback`, `role`도 포함할 것.
 - Stage 2.5(역할 판정) 결과는 DB에 저장하지 말 것. 판정 중 예외가 나면 로그만 남기고 Stage 3로 넘길 것.
+- 화면 맥락 신호는 `detect_from_full_screenshot()`이 돌려준 `boxes`(conf ≥ 0.3, 키보드)와 `list_boxes`(conf ≥ 0.1, 목록 반복)로만 계산할 것 (YOLO 추가 호출 금지). "seed와 몇 % 떨어졌나" 같은 절대 좌표 규칙은 하단 시트 높이에 따라 버튼이 움직이는 실기기에서 정답을 잃으므로 쓰지 말 것.
+- 맥락 규칙을 바꾸면 오프라인 평가(`eval_cache.py run`)와 실기기 기록(`tests/eval/device_1212/`) 두 곳 모두에서 부작용을 확인할 것.
 - `/detect` 엔드포인트는 YOLO 탐지만 수행하고 `elements` 배열과 `image_width`, `image_height`를 반환할 것 (pHash/CLIP/VLM 호출 없음).
 - `/capture` 수신 시 `full_image` + 유효한 `crop_x1/y1/x2/y2`가 있으면 `detect_from_full_screenshot()` 사용, 아니면 `file`로 `detect_ui_element()` 구버전 폴백 사용.
 - `detect_from_full_screenshot()`이 반환한 `element_image_bytes`를 pHash·CLIP·VLM 모두에 사용할 것 (사용자 크롭이 아님).

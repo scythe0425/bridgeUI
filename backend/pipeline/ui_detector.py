@@ -5,6 +5,8 @@ from pathlib import Path
 from PIL import Image
 from ultralytics import YOLO
 
+from pipeline.screen_context import CONTEXT_CONF, LIST_CONF
+
 _WEIGHTS_PATH = Path(__file__).parent.parent / "weights" / "icon_detect" / "model.pt"
 
 # 구버전 폴백 전용 — 크롭 이미지를 이 크기 배경에 패딩하여 탐지
@@ -170,6 +172,9 @@ def detect_from_full_screenshot(
           "confidence": float,
           "description_hint": str,
           "fallback": bool,               # True면 YOLO 박스 없어서 사용자 크롭 사용
+          "box": tuple | None,            # 선택된 요소 박스 (x1, y1, x2, y2), fallback이면 None
+          "boxes": list[tuple],           # 화면 전체 박스 (conf ≥ CONTEXT_CONF) — 시스템 영역 판별용
+          "list_boxes": list[tuple],      # 화면 전체 박스 (conf ≥ LIST_CONF) — 목록 반복 판별용
         }
 
     Raises:
@@ -190,7 +195,14 @@ def detect_from_full_screenshot(
         )
 
         if not all_boxes or total == 0:
-            return _fallback_from_coords(full_image, crop_x1, crop_y1, crop_x2, crop_y2)
+            return {**_fallback_from_coords(full_image, crop_x1, crop_y1, crop_x2, crop_y2),
+                    "box": None, "boxes": [], "list_boxes": []}
+
+        # 화면 맥락 신호(screen_context)용 박스 — 시스템 영역은 /detect와 같은 0.3, 목록 반복은 0.1
+        context_boxes = [tuple(float(v) for v in all_boxes.xyxy[i].tolist())
+                         for i in range(total) if float(all_boxes.conf[i]) >= CONTEXT_CONF]
+        list_boxes = [tuple(float(v) for v in all_boxes.xyxy[i].tolist())
+                      for i in range(total) if float(all_boxes.conf[i]) >= LIST_CONF]
 
         # 크롭 중심점
         crop_cx = (crop_x1 + crop_x2) / 2.0
@@ -225,7 +237,8 @@ def detect_from_full_screenshot(
             bx1, by1, bx2, by2, conf, dist = best
             print(f"[ui_detector] 중심거리 선택(near)   dist={dist:.1f} conf={conf:.3f} box=({bx1:.0f},{by1:.0f},{bx2:.0f},{by2:.0f})")
         else:
-            return _fallback_from_coords(full_image, crop_x1, crop_y1, crop_x2, crop_y2)
+            return {**_fallback_from_coords(full_image, crop_x1, crop_y1, crop_x2, crop_y2),
+                    "box": None, "boxes": context_boxes, "list_boxes": list_boxes}
 
         element_bytes = _extract_element_bytes(full_image, bx1, by1, bx2, by2)
         element_type = _classify_by_geometry(bx1, by1, bx2, by2)
@@ -237,6 +250,9 @@ def detect_from_full_screenshot(
             "confidence": conf,
             "description_hint": _ELEMENT_HINTS[element_type],
             "fallback": False,
+            "box": (bx1, by1, bx2, by2),
+            "boxes": context_boxes,
+            "list_boxes": list_boxes,
         }
 
     except FileNotFoundError:
@@ -245,7 +261,8 @@ def detect_from_full_screenshot(
         print(f"[ui_detector] detect_from_full_screenshot 오류: {e}")
         try:
             full_image = Image.open(io.BytesIO(full_image_bytes)).convert("RGB")
-            return _fallback_from_coords(full_image, crop_x1, crop_y1, crop_x2, crop_y2)
+            return {**_fallback_from_coords(full_image, crop_x1, crop_y1, crop_x2, crop_y2),
+                    "box": None, "boxes": [], "list_boxes": []}
         except Exception:
             return {
                 "is_ui_element": False,
@@ -254,6 +271,9 @@ def detect_from_full_screenshot(
                 "confidence": 0.0,
                 "description_hint": "",
                 "fallback": True,
+                "box": None,
+                "boxes": [],
+                "list_boxes": [],
             }
 
 

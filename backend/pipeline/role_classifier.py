@@ -23,6 +23,7 @@ import numpy as np
 from PIL import Image
 
 from pipeline.roles import ROLE_OTHER, role_description
+from pipeline.screen_context import in_list
 
 # ── 역할 투표 임계값 ─────────────────────────────
 KNN_MIN = 0.85             # 1위 역할 이웃의 최소 CLIP 유사도 (같은 앱)
@@ -208,7 +209,8 @@ def _check_position(role: str, box: tuple | None, screen: tuple[int, int] | None
 
 def classify(image_bytes: bytes, embedding: list[float], collection,
              app_packages: list[str], own_package: str = "",
-             box: tuple | None = None, screen: tuple[int, int] | None = None) -> dict | None:
+             box: tuple | None = None, screen: tuple[int, int] | None = None,
+             boxes: list | None = None) -> dict | None:
     """UI 요소의 기능적 역할을 판정하고 표준 설명을 돌려줍니다.
 
     Args:
@@ -219,6 +221,7 @@ def classify(image_bytes: bytes, embedding: list[float], collection,
         own_package: 현재 앱 패키지.
         box: 요소의 (x1, y1, x2, y2) 물리 픽셀 좌표.
         screen: 전체 스크린샷 (너비, 높이).
+        boxes: 화면 전체 UI 박스 (conf ≥ LIST_CONF, 목록 반복 판별용). 없으면 목록 판별을 건너뜁니다.
 
     Returns:
         { role, description, source("text"|"neighbors"), text, score, cross_app } 또는 None(판정 보류).
@@ -234,6 +237,9 @@ def classify(image_bytes: bytes, embedding: list[float], collection,
         if role is None:
             return None
     role = _check_position(role, box, screen)
+    # 같은 X 그림이라도 목록의 줄마다 반복되면 창 닫기가 아니라 그 줄을 지우는 버튼
+    if role == "close" and box is not None and boxes and screen and in_list(box, boxes, screen[0]):
+        role = "delete_item"
     description = role_description(role)
     if description is None:
         return None
