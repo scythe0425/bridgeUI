@@ -1,0 +1,650 @@
+{
+ "144fc8dec271": {
+  "idx": 0,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "가고 싶은 곳까지 가는 길을 찾아주는 파란 버튼이에요. 누르면 출발지와 도착지를 정하는 화면으로 넘어갑니다."
+ },
+ "f626e783a597": {
+  "idx": 1,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "가고 싶은 곳까지 가는 길을 찾아주는 파란 버튼이에요. 누르면 출발지와 도착지를 정하는 화면으로 넘어갑니다."
+ },
+ "96be65abf62e": {
+  "idx": 2,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "가고 싶은 곳까지 가는 길을 찾아주는 파란 버튼이에요. 누르면 출발지와 도착지를 정하는 화면으로 넘어갑니다."
+ },
+ "213121499188": {
+  "idx": 3,
+  "verdict": "correct",
+  "track": "role",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "찾고 싶은 장소나 내용을 글자로 입력해서 찾을 수 있어요. 누르면 검색어를 입력하는 칸이 열려요."
+ },
+ "d9d95440f92f": {
+  "idx": 4,
+  "verdict": "correct",
+  "track": "role",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "찾고 싶은 장소나 내용을 글자로 입력해서 찾을 수 있어요. 누르면 검색어를 입력하는 칸이 열려요."
+ },
+ "e7077b27be51": {
+  "idx": 5,
+  "verdict": "wrong",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "현재 보고 있는 장소를 내 장소로 저장할 수 있어요. 나중에 다시 찾고 싶은 곳을 저장해 보세요."
+ },
+ "830a14c0b27f": {
+  "idx": 6,
+  "verdict": "wrong",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "현재 보고 있는 장소를 내 장소로 저장할 수 있어요. 나중에 다시 찾고 싶은 곳을 저장해 보세요."
+ },
+ "26654b749e0e": {
+  "idx": 7,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지금 내가 있는 위치로 지도를 이동해요. 누르면 현재 위치가 화면 가운데에 나와요."
+ },
+ "d524be42b472": {
+  "idx": 8,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지금 내가 있는 위치로 지도를 이동해요. 누르면 현재 위치가 화면 가운데에 나와요."
+ },
+ "c85fbfac3e4c": {
+  "idx": 9,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "이전 화면으로 돌아가는 뒤로가기 버튼이에요. 검색을 그만하고 지도 첫 화면으로 가고 싶을 때 누르세요."
+ },
+ "7a62f318d3bb": {
+  "idx": 10,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "이전 화면으로 돌아가는 뒤로가기 버튼이에요. 검색을 그만하고 지도 첫 화면으로 가고 싶을 때 누르세요."
+ },
+ "d5a79585d103": {
+  "idx": 11,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "내가 저장해 둔 장소들을 모아 보는 '저장' 버튼이에요. 자주 가는 곳을 여기서 바로 찾을 수 있어요."
+ },
+ "f959c70df655": {
+  "idx": 12,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "내가 저장해 둔 장소들을 모아 보는 '저장' 버튼이에요. 자주 가는 곳을 여기서 바로 찾을 수 있어요."
+ },
+ "f16c2883f6c4": {
+  "idx": 13,
+  "verdict": "partial",
+  "track": "role",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": true,
+  "description": "지금 떠 있는 창이나 화면을 닫아요. 누르면 원래 보던 화면이 다시 보여요."
+ },
+ "fb0494186248": {
+  "idx": 14,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "자동차로 가는 길을 보여주는 버튼이에요. 누르면 차로 갈 때 걸리는 시간과 길을 알려줍니다."
+ },
+ "d057735e3dac": {
+  "idx": 15,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "자동차로 가는 길을 보여주는 버튼이에요. 누르면 차로 갈 때 걸리는 시간과 길을 알려줍니다."
+ },
+ "cb94637cb216": {
+  "idx": 16,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "버스 도착 시간을 다시 불러오는 새로고침 버튼이에요. 숫자 14는 자동으로 새로 바뀔 때까지 남은 시간(초)이고, 누르면 지금 도착 정보로 바로 바뀝니다."
+ },
+ "9a8eb41e88a5": {
+  "idx": 17,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "버스 도착 시간을 다시 불러오는 새로고침 버튼이에요. 숫자 14는 자동으로 새로 바뀔 때까지 남은 시간(초)이고, 누르면 지금 도착 정보로 바로 바뀝니다."
+ },
+ "cf3195a47b5a": {
+  "idx": 18,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "출발지와 도착지를 서로 바꿔주는 버튼이에요. 누르면 '서울캠퍼스'와 '국제캠퍼스'가 바뀌어서 반대 방향 길을 볼 수 있어요."
+ },
+ "37bdf653959e": {
+  "idx": 19,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "출발지와 도착지를 서로 바꿔주는 버튼이에요. 누르면 '서울캠퍼스'와 '국제캠퍼스'가 바뀌어서 반대 방향 길을 볼 수 있어요."
+ },
+ "ea702f689268": {
+  "idx": 20,
+  "verdict": "wrong",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "원하는 목적지까지 길 안내를 받을 수 있어요. 누르면 출발지와 목적지를 입력하는 화면이 나와요."
+ },
+ "48f6a4f78735": {
+  "idx": 21,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도 종류를 바꿀 수 있어요. 위성사진이나 스트리트뷰 등으로 바꿔서 볼 수 있어요."
+ },
+ "37c818c87155": {
+  "idx": 22,
+  "verdict": "wrong",
+  "track": "deep",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도 오른쪽에 있는 핀 모양에 빼기(-) 표시가 있는 둥근 버튼이에요. 길 위의 장소나 경유지 같은 지점을 지도에서 정리하거나 빼는 용도로 보여요."
+ },
+ "4ea81626ed4a": {
+  "idx": 23,
+  "verdict": "wrong",
+  "track": "hash",
+  "app": "네이버",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "지도 오른쪽에 있는 핀 모양에 빼기(-) 표시가 있는 둥근 버튼이에요. 길 위의 장소나 경유지 같은 지점을 지도에서 정리하거나 빼는 용도로 보여요."
+ },
+ "b55f01afdd85": {
+  "idx": 24,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "네이버",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지금 내가 있는 위치로 지도를 이동해요. 누르면 현재 위치가 화면 가운데에 나와요."
+ },
+ "5ffe1b445346": {
+  "idx": 25,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "가고 싶은 곳까지 가는 길을 찾아주는 버튼이에요. 누르면 출발지와 도착지를 정하는 화면으로 넘어갑니다."
+ },
+ "635a646a8f3b": {
+  "idx": 26,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "가고 싶은 곳까지 가는 길을 찾아주는 버튼이에요. 누르면 출발지와 도착지를 정하는 화면으로 넘어갑니다."
+ },
+ "8bd54bbad08c": {
+  "idx": 27,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "가고 싶은 곳의 이름을 입력하는 검색창이에요. 누르고 글자를 쓰면 주유소나 은행 같은 장소를 찾아줍니다."
+ },
+ "08382d4e8ba4": {
+  "idx": 28,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "가고 싶은 곳의 이름을 입력하는 검색창이에요. 누르고 글자를 쓰면 주유소나 은행 같은 장소를 찾아줍니다."
+ },
+ "1447324cf5db": {
+  "idx": 29,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도 보는 방식을 바꿀 수 있어요. 위성사진이나 교통 상황 등을 켜고 끌 수 있어요."
+ },
+ "7f2d55f8cf39": {
+  "idx": 30,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도 보는 방식을 바꿀 수 있어요. 위성사진이나 교통 상황 등을 켜고 끌 수 있어요."
+ },
+ "9d9188d5647e": {
+  "idx": 31,
+  "verdict": "partial",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "내 현재 위치를 지도 가운데로 가져오는 버튼이에요. 지도를 움직여서 내 위치를 잃어버렸을 때 누르면 됩니다."
+ },
+ "9eefe9364fa2": {
+  "idx": 32,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "말로 장소를 검색할 수 있는 버튼이에요. 누른 뒤 가고 싶은 곳을 말하면 찾아줘요."
+ },
+ "5d2757cb3602": {
+  "idx": 33,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "이전 화면으로 돌아가는 화살표 버튼이에요. 검색을 그만하고 지도 화면으로 가고 싶을 때 누르세요."
+ },
+ "c45cdfa8e4dc": {
+  "idx": 34,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "이전 화면으로 돌아가는 화살표 버튼이에요. 검색을 그만하고 지도 화면으로 가고 싶을 때 누르세요."
+ },
+ "d63e64f06ff0": {
+  "idx": 35,
+  "verdict": "correct",
+  "track": "role",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "찾고 싶은 장소나 내용을 글자로 입력해서 찾을 수 있어요. 누르면 검색어를 입력하는 칸이 열려요."
+ },
+ "42b0a9be38db": {
+  "idx": 36,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "말로 장소를 검색할 수 있는 버튼이에요. 누른 뒤 가고 싶은 곳을 말하면 찾아줘요."
+ },
+ "4f0875214dcd": {
+  "idx": 37,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "이 장소를 내 저장 목록에 담아 둬요. 다음에 다시 찾기 쉬워요."
+ },
+ "4b63118f5455": {
+  "idx": 38,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "이 장소까지 가는 길을 찾아줘요. 누르면 출발지와 이동 방법을 고르는 화면이 나와요."
+ },
+ "b0e681925aed": {
+  "idx": 39,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "위쪽 검색창에 주소가 적혀 있어요. 글자 부분을 누르면 다른 장소를 찾을 수 있게 글자를 고칠 수 있어요."
+ },
+ "09226e4858f9": {
+  "idx": 40,
+  "verdict": "partial",
+  "track": "fast",
+  "app": "구글",
+  "kind": "repeat",
+  "cross_app": true,
+  "description": "출발지와 도착지를 서로 바꿔주는 버튼이에요. 누르면 '서울캠퍼스'와 '국제캠퍼스'가 바뀌어서 반대 방향 길을 볼 수 있어요."
+ },
+ "f5975f6ccaa7": {
+  "idx": 41,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도에서 내가 지금 있는 곳으로 화면을 옮겨주는 버튼이에요. 지도를 움직여서 내 위치를 잃어버렸을 때 누르면 됩니다."
+ },
+ "5554d14dd0bf": {
+  "idx": 42,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도 보는 방식을 바꿀 수 있어요. 위성사진이나 교통 상황 등을 켜고 끌 수 있어요."
+ },
+ "6ebdf7b50715": {
+  "idx": 43,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "자동차로 가는 길을 보여주는 버튼이에요. 누르면 차를 타고 갈 때의 경로와 걸리는 시간을 볼 수 있어요."
+ },
+ "60c1baff5646": {
+  "idx": 44,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "자동차로 가는 길을 보여주는 버튼이에요. 누르면 차를 타고 갈 때의 경로와 걸리는 시간을 볼 수 있어요."
+ },
+ "b9d6413cad4a": {
+  "idx": 45,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "길 찾기 결과를 조건에 맞게 바꾸는 버튼이에요. 누르면 환승을 적게 하거나 덜 걷는 길처럼 원하는 방법을 고를 수 있어요."
+ },
+ "4f3088bfcc2e": {
+  "idx": 46,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "길 찾기 결과를 조건에 맞게 바꾸는 버튼이에요. 누르면 환승을 적게 하거나 덜 걷는 길처럼 원하는 방법을 고를 수 있어요."
+ },
+ "6f616eb7faed": {
+  "idx": 47,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "구글",
+  "kind": "first",
+  "cross_app": false,
+  "description": "이 장소 정보를 가족이나 지인에게 보낼 수 있어요. 만날 곳을 알려줄 때 사용해요."
+ },
+ "b0c8b0d2f80b": {
+  "idx": 48,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "길찾기 버튼이에요. 누르면 출발하는 곳과 가는 곳을 정해서 가는 길을 알려줍니다."
+ },
+ "3a5f2b00baf3": {
+  "idx": 49,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "카카오",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "길찾기 버튼이에요. 누르면 출발하는 곳과 가는 곳을 정해서 가는 길을 알려줍니다."
+ },
+ "44585ba30c0f": {
+  "idx": 50,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": true,
+  "description": "지금 내가 있는 위치로 지도를 이동해요. 누르면 현재 위치가 화면 가운데에 나와요."
+ },
+ "9b8f4b9af148": {
+  "idx": 51,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "가고 싶은 장소나 주소를 입력해서 찾을 수 있어요. 누르면 글자를 입력하는 화면이 나와요."
+ },
+ "bd8af99e58c9": {
+  "idx": 52,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "말로 장소를 검색할 수 있는 버튼이에요. 누른 뒤 가고 싶은 곳을 말하면 찾아줘요."
+ },
+ "8efbdea0b3c3": {
+  "idx": 53,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "실제 거리를 찍은 사진으로 주변 모습을 볼 수 있어요. 가려는 곳이 어떻게 생겼는지 미리 확인할 때 눌러요."
+ },
+ "6cec9e1d7875": {
+  "idx": 54,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지도 보는 방식을 바꿀 수 있어요. 위성사진이나 교통 정보 등을 켜고 끌 수 있어요."
+ },
+ "70f6e37cc325": {
+  "idx": 55,
+  "verdict": "partial",
+  "track": "deep",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "처음 화면으로 돌아가는 버튼이에요. 길을 잃었을 때 여기를 누르면 지도 첫 화면이 나옵니다."
+ },
+ "1e73e3259c74": {
+  "idx": 56,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": true,
+  "description": "이전 화면으로 돌아가는 버튼이에요. 길찾기를 그만하고 지도로 돌아갈 때 눌러요."
+ },
+ "3022a654c992": {
+  "idx": 57,
+  "verdict": "correct",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "말로 장소를 검색할 수 있는 버튼이에요. 누른 뒤 가고 싶은 곳을 말하면 찾아줘요."
+ },
+ "92f5851efdd4": {
+  "idx": 58,
+  "verdict": "partial",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": true,
+  "description": "최근에 찾아본 장소 목록을 볼 수 있어요. 전에 갔던 곳을 다시 찾을 때 편리해요."
+ },
+ "571514230fdd": {
+  "idx": 59,
+  "verdict": "correct",
+  "track": "role",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": true,
+  "description": "지도를 지금 내가 있는 곳으로 옮겨요. 누르면 내 위치가 화면 가운데에 나와요."
+ },
+ "45f016e85120": {
+  "idx": 60,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "말로 장소를 검색할 수 있는 버튼이에요. 누른 뒤 가고 싶은 곳을 말하면 찾아줘요."
+ },
+ "b9631acddaec": {
+  "idx": 61,
+  "verdict": "wrong",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "미리 저장해 둔 학교로 바로 길을 찾아요. 학교에 갈 때 눌러요."
+ },
+ "a4e1c22cd4b9": {
+  "idx": 62,
+  "verdict": "partial",
+  "track": "role",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "지금 떠 있는 창이나 화면을 닫아요. 누르면 원래 보던 화면이 다시 보여요."
+ },
+ "5290615c01cf": {
+  "idx": 63,
+  "verdict": "partial",
+  "track": "fast",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": true,
+  "description": "이전 화면으로 돌아가는 버튼이에요. 길찾기를 그만하고 지도로 돌아갈 때 눌러요."
+ },
+ "f04303619458": {
+  "idx": 64,
+  "verdict": "partial",
+  "track": "deep",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "출발지와 도착지를 서로 바꿔주는 버튼이에요. 누르면 지금 도착지였던 경희대학교가 출발지가 되어 반대로 가는 길을 보여줍니다."
+ },
+ "491e11dc4a41": {
+  "idx": 65,
+  "verdict": "partial",
+  "track": "hash",
+  "app": "카카오",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "출발지와 도착지를 서로 바꿔주는 버튼이에요. 누르면 지금 도착지였던 경희대학교가 출발지가 되어 반대로 가는 길을 보여줍니다."
+ },
+ "19db6b26ebb4": {
+  "idx": 66,
+  "verdict": "correct",
+  "track": "role",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": true,
+  "description": "자동차로 가는 길을 보여줘요. 걸리는 시간과 거리를 알 수 있어요."
+ },
+ "9159b502ed6f": {
+  "idx": 67,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "이 장소까지 가는 길을 찾아줘요. 누르면 출발지와 이동 방법을 고르는 화면이 나와요."
+ },
+ "f04f1e75527b": {
+  "idx": 68,
+  "verdict": "wrong",
+  "track": "role",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "출발하는 곳과 도착하는 곳을 서로 바꿔요. 돌아오는 길을 찾을 때 눌러요."
+ },
+ "ffc93c48f56a": {
+  "idx": 69,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "점 세 개가 세로로 있는 더보기 버튼이에요. 누르면 경로에 대한 다른 선택 메뉴가 나타납니다."
+ },
+ "2dcb883a66fd": {
+  "idx": 70,
+  "verdict": "correct",
+  "track": "deep",
+  "app": "카카오",
+  "kind": "first",
+  "cross_app": false,
+  "description": "걸어서 가는 길을 보여주는 버튼이에요. 누르면 걷는 길과 걸리는 시간을 알려줍니다."
+ },
+ "bd3a512d191c": {
+  "idx": 71,
+  "verdict": "correct",
+  "track": "hash",
+  "app": "카카오",
+  "kind": "repeat",
+  "cross_app": false,
+  "description": "걸어서 가는 길을 보여주는 버튼이에요. 누르면 걷는 길과 걸리는 시간을 알려줍니다."
+ }
+}

@@ -1,0 +1,85 @@
+--------- beginning of main
+12-12 17:12:50.566 18255 18255 I flutter : [bridgeui-timing] detect 2323ms count=30
+12-12 17:12:59.924 18255 18255 I flutter : [bridgeui-timing] capture 5541ms track=deep app=com.nhn.android.nmap
+12-12 17:13:12.256 18255 18255 I flutter : [bridgeui-timing] capture 1185ms track=hash app=com.nhn.android.nmap
+12-12 17:13:39.627 18255 18255 I flutter : [bridgeui-timing] capture 1096ms track=hash app=com.nhn.android.nmap
+12-12 17:13:48.965 18255 18255 I flutter : [bridgeui-timing] capture 1473ms track=role app=com.nhn.android.nmap
+12-12 17:13:59.282 18255 18255 I flutter : [bridgeui-timing] capture 1446ms track=role app=com.nhn.android.nmap
+12-12 17:14:08.966 18255 18255 I flutter : [bridgeui-timing] capture 1151ms track=fast app=com.nhn.android.nmap
+12-12 17:14:22.285 18255 18255 I flutter : [bridgeui-timing] capture 1072ms track=fast app=com.nhn.android.nmap
+12-12 17:14:28.324 18255 18255 I flutter : [bridgeui-timing] capture 1094ms track=fast app=com.nhn.android.nmap
+12-12 17:14:37.616 18255 18255 I flutter : [bridgeui-timing] capture 1251ms track=fast app=com.nhn.android.nmap
+12-12 17:14:51.528 18255 18255 I flutter : [bridgeui-timing] detect 1031ms count=50
+12-12 17:14:59.962 18255 18255 I flutter : [bridgeui-timing] capture 3522ms track=deep app=com.nhn.android.nmap
+12-12 17:15:08.299 18255 18255 I flutter : [bridgeui-timing] capture 979ms track=hash app=com.nhn.android.nmap
+12-12 17:15:19.460 18255 18255 I flutter : [bridgeui-timing] capture 3596ms track=deep app=com.nhn.android.nmap
+12-12 17:15:28.755 18255 18255 I flutter : [bridgeui-timing] capture 949ms track=hash app=com.nhn.android.nmap
+12-12 17:15:38.125 18255 18255 I flutter : [bridgeui-timing] capture 1159ms track=role app=com.nhn.android.nmap
+12-12 17:16:00.794 18255 18255 I flutter : [bridgeui-timing] detect 1013ms count=41
+12-12 17:16:10.589 18255 18255 I flutter : [bridgeui-timing] capture 3722ms track=deep app=com.nhn.android.nmap
+12-12 17:16:19.204 18255 18255 I flutter : [bridgeui-timing] capture 1022ms track=hash app=com.nhn.android.nmap
+12-12 17:16:33.220 18255 18255 I flutter : [bridgeui-timing] capture 4083ms track=deep app=com.nhn.android.nmap
+12-12 17:16:41.977 18255 18255 I flutter : [bridgeui-timing] capture 951ms track=hash app=com.nhn.android.nmap
+12-12 17:16:53.967 18255 18255 I flutter : [bridgeui-timing] capture 3437ms track=deep app=com.nhn.android.nmap
+12-12 17:17:02.990 18255 18255 I flutter : [bridgeui-timing] capture 970ms track=hash app=com.nhn.android.nmap
+12-12 17:17:19.100 18255 18255 I flutter : [bridgeui-timing] detect 1046ms count=29
+12-12 17:17:27.929 18255 18255 I flutter : [bridgeui-timing] capture 1127ms track=fast app=com.nhn.android.nmap
+12-12 17:17:38.793 18255 18255 I flutter : [bridgeui-timing] capture 1068ms track=fast app=com.nhn.android.nmap
+12-12 17:17:48.571 18255 18255 I flutter : [bridgeui-timing] capture 4022ms track=deep app=com.nhn.android.nmap
+12-12 17:17:57.723 18255 18255 I flutter : [bridgeui-timing] capture 956ms track=hash app=com.nhn.android.nmap
+12-12 17:18:06.347 18255 18255 I flutter : [bridgeui-timing] capture 1173ms track=fast app=com.nhn.android.nmap
+12-12 17:20:29.364 18255 18255 I flutter : [bridgeui-timing] detect 1374ms count=19
+12-12 17:20:39.118 18255 18255 I flutter : [bridgeui-timing] capture 4099ms track=deep app=com.google.android.apps.maps
+12-12 17:20:46.592 18255 18255 I flutter : [bridgeui-timing] capture 1001ms track=hash app=com.google.android.apps.maps
+12-12 17:20:57.523 18255 18255 I flutter : [bridgeui-timing] capture 3930ms track=deep app=com.google.android.apps.maps
+12-12 17:21:05.141 18255 18255 I flutter : [bridgeui-timing] capture 953ms track=hash app=com.google.android.apps.maps
+12-12 17:21:15.671 18255 18255 I flutter : [bridgeui-timing] capture 1019ms track=hash app=com.google.android.apps.maps
+12-12 17:21:22.775 18255 18255 I flutter : [bridgeui-timing] capture 1040ms track=hash app=com.google.android.apps.maps
+12-12 17:21:31.396 18255 18255 I flutter : [bridgeui-timing] capture 3738ms track=deep app=com.google.android.apps.maps
+12-12 17:22:04.391 18255 18255 I flutter : [bridgeui-timing] capture 1083ms track=fast app=com.google.android.apps.maps
+12-12 17:22:20.959 18255 18255 I flutter : [bridgeui-timing] detect 1026ms count=33
+12-12 17:22:31.753 18255 18255 I flutter : [bridgeui-timing] capture 6752ms track=deep app=com.google.android.apps.maps
+12-12 17:22:39.520 18255 18255 I flutter : [bridgeui-timing] capture 912ms track=hash app=com.google.android.apps.maps
+12-12 17:22:50.472 18255 18255 I flutter : [bridgeui-timing] capture 1700ms track=role app=com.google.android.apps.maps
+12-12 17:23:00.092 18255 18255 I flutter : [bridgeui-timing] capture 1042ms track=hash app=com.google.android.apps.maps
+12-12 17:23:33.237 18255 18255 I flutter : [bridgeui-timing] detect 1143ms count=29
+12-12 17:23:38.950 18255 18255 I flutter : [bridgeui-timing] capture 1091ms track=hash app=com.google.android.apps.maps
+12-12 17:23:46.273 18255 18255 I flutter : [bridgeui-timing] capture 1079ms track=hash app=com.google.android.apps.maps
+12-12 17:24:04.380 18255 18255 I flutter : [bridgeui-timing] capture 5303ms track=deep app=com.google.android.apps.maps
+12-12 17:24:20.300 18255 18255 I flutter : [bridgeui-timing] detect 1054ms count=51
+12-12 17:24:27.287 18255 18255 I flutter : [bridgeui-timing] capture 1077ms track=fast app=com.google.android.apps.maps
+12-12 17:24:45.148 18255 18255 I flutter : [bridgeui-timing] capture 7265ms track=deep app=com.google.android.apps.maps
+12-12 17:24:51.452 18255 18255 I flutter : [bridgeui-timing] capture 1096ms track=fast app=com.google.android.apps.maps
+12-12 17:25:01.352 18255 18255 I flutter : [bridgeui-timing] capture 3254ms track=deep app=com.google.android.apps.maps
+12-12 17:25:08.066 18255 18255 I flutter : [bridgeui-timing] capture 989ms track=hash app=com.google.android.apps.maps
+12-12 17:25:17.655 18255 18255 I flutter : [bridgeui-timing] capture 3829ms track=deep app=com.google.android.apps.maps
+12-12 17:25:24.438 18255 18255 I flutter : [bridgeui-timing] capture 1010ms track=hash app=com.google.android.apps.maps
+12-12 17:25:32.048 18255 18255 I flutter : [bridgeui-timing] capture 1000ms track=hash app=com.google.android.apps.maps
+12-12 17:27:43.575 18255 18255 I flutter : [bridgeui-timing] detect 1888ms count=37
+12-12 17:27:52.793 18255 18255 I flutter : [bridgeui-timing] capture 5164ms track=deep app=net.daum.android.map
+12-12 17:28:05.008 18255 18255 I flutter : [bridgeui-timing] capture 1211ms track=hash app=net.daum.android.map
+12-12 17:28:12.100 18255 18255 I flutter : [bridgeui-timing] capture 1312ms track=fast app=net.daum.android.map
+12-12 17:28:22.624 18255 18255 I flutter : [bridgeui-timing] capture 1030ms track=fast app=net.daum.android.map
+12-12 17:28:30.891 18255 18255 I flutter : [bridgeui-timing] capture 1135ms track=fast app=net.daum.android.map
+12-12 17:28:38.348 18255 18255 I flutter : [bridgeui-timing] capture 1199ms track=fast app=net.daum.android.map
+12-12 17:28:47.557 18255 18255 I flutter : [bridgeui-timing] capture 1138ms track=fast app=net.daum.android.map
+12-12 17:29:01.770 18255 18255 I flutter : [bridgeui-timing] capture 3729ms track=deep app=net.daum.android.map
+12-12 17:29:14.013 18255 18255 I flutter : [bridgeui-timing] detect 1025ms count=21
+12-12 17:29:18.974 18255 18255 I flutter : [bridgeui-timing] capture 1108ms track=fast app=net.daum.android.map
+12-12 17:29:26.551 18255 18255 I flutter : [bridgeui-timing] capture 1026ms track=fast app=net.daum.android.map
+12-12 17:29:32.306 18255 18255 I flutter : [bridgeui-timing] capture 997ms track=fast app=net.daum.android.map
+12-12 17:30:00.810 18255 18255 I flutter : [bridgeui-timing] detect 1005ms count=45
+12-12 17:30:08.724 18255 18255 I flutter : [bridgeui-timing] capture 1281ms track=role app=net.daum.android.map
+12-12 17:30:23.595 18255 18255 I flutter : [bridgeui-timing] capture 1050ms track=hash app=net.daum.android.map
+12-12 17:30:50.263 18255 18255 I flutter : [bridgeui-timing] capture 1075ms track=fast app=net.daum.android.map
+12-12 17:30:58.593 18255 18255 I flutter : [bridgeui-timing] capture 1128ms track=role app=net.daum.android.map
+12-12 17:31:03.433 18255 18255 I flutter : [bridgeui-timing] capture 1067ms track=fast app=net.daum.android.map
+12-12 17:31:24.714 18255 18255 I flutter : [bridgeui-timing] detect 969ms count=30
+12-12 17:31:31.782 18255 18255 I flutter : [bridgeui-timing] capture 3463ms track=deep app=net.daum.android.map
+12-12 17:31:39.615 18255 18255 I flutter : [bridgeui-timing] capture 1006ms track=hash app=net.daum.android.map
+12-12 17:31:50.109 18255 18255 I flutter : [bridgeui-timing] capture 1131ms track=role app=net.daum.android.map
+12-12 17:31:57.763 18255 18255 I flutter : [bridgeui-timing] capture 993ms track=hash app=net.daum.android.map
+12-12 17:32:06.119 18255 18255 I flutter : [bridgeui-timing] capture 1139ms track=role app=net.daum.android.map
+12-12 17:32:18.296 18255 18255 I flutter : [bridgeui-timing] capture 3353ms track=deep app=net.daum.android.map
+12-12 17:32:26.796 18255 18255 I flutter : [bridgeui-timing] capture 3318ms track=deep app=net.daum.android.map
+12-12 17:32:33.369 18255 18255 I flutter : [bridgeui-timing] capture 938ms track=hash app=net.daum.android.map
