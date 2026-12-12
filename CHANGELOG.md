@@ -1,9 +1,22 @@
 # CHANGELOG — bridgeUI (2026.05.11 이후)
 
 > 브랜치 기준: `claude` / `feature/multistage-cache`  
-> 기간: 2026-05-11 ~ 2026-11-02 (최신 항목이 위, 05-18 이전 항목은 시간순)
+> 기간: 2026-05-11 ~ 2026-12-12 (최신 항목이 위, 05-18 이전 항목은 시간순)
 
 ---
+
+## 2026-12-12
+
+### Step 10 — 실측 계측 + Stage 3 모델 교체
+
+| 커밋 | 변경 내용 |
+|------|-----------|
+| `1183d92` | `/capture`·`/detect` 요청 로그(`capture_log.py`, `backend/logs/requests.jsonl`), 앱 `[bridgeui-timing]` 왕복 시간 출력, `tools/summarize_log.py`, `tests/time_pipeline.py` |
+| `d2f6adf` | Stage 3 기본 모델 Claude Sonnet 5.5 + 대체 Gemini 2.5 Flash(추론 끔), `tests/compare_vlm.py` 7개 구성 비교, `DeepResult.model` 기록 |
+
+**측정 결과**: 서버 응답 시간은 캐시 응답 약 1.0~1.2초(그중 YOLO 재탐지 약 1초), DEEP 약 3.2초 (`REPORT.md` §3.8). 모델 비교는 §3.9.
+
+**발견**: 평가 스크린샷 일부는 확장자가 .png인데 실제로는 JPEG. Gemini 무료 키는 비교 실험 중 일일 한도 소진(429).
 
 ## 2026-11-02
 
