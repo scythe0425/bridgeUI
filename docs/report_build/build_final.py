@@ -241,6 +241,11 @@ def main() -> None:
     x = insert_before_cell_end(x, "○ 실기기 실측 — 미착수", CELL2)
     x = insert_before_cell_end(x, "3) 추진 현황", CELL3)
 
+    # 일정의 "논문 작성"을 "결과보고서 작성"으로 (별도 논문 없이 결과보고서를 최종 결과물로 제출)
+    for old in ("결과 정리 및 논문 작성", "결과 분석 및 논문 작성"):
+        assert x.count(old) == 1, old
+        x = x.replace(old, old.replace("논문 작성", "결과보고서 작성"))
+
     # 중간보고서 제목줄의 기준 날짜 표기 제거 (사용자 요청)
     assert x.count("중간 결과 (2026. 11. 2. 기준)") == 1
     x = x.replace("중간 결과 (2026. 11. 2. 기준)", "중간 결과")
